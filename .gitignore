@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# logi z działających procesów
+*.out
+*.log
+
+# dane autorów XGuardiana (546 MB, do pobrania z Zenodo – komendy w xguardian_repro/README.md)
+xguardian_repro/data/zenodo/
+xguardian_repro/data/cache/
+xguardian_repro/zip_listing.txt

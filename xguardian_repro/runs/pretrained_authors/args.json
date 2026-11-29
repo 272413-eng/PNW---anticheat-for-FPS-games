@@ -1,0 +1,12 @@
+{
+  "fps": "128,64,60,48,32,30,24,20,16,12,8",
+  "out": "runs/pretrained_authors",
+  "mode": "hold",
+  "up_mode": "linear",
+  "phase": "random",
+  "flags": "or",
+  "windowing": "global",
+  "seeds": "0,1,2",
+  "test_split": "C",
+  "rf": "authors' joblib"
+}

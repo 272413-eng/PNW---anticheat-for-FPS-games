@@ -1,0 +1,88 @@
+"""Plot metrics vs. sampling rate from a sweep's results.csv (mean ± std over seeds).
+
+    python experiments/plot_sweep.py runs/sweep_fast [--metrics match_roc_auc,match_cheater_f1,...]
+"""
+import argparse
+import os
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import pandas as pd  # noqa: E402
+
+SERIES = {  # categorical slots 1 and 2 of the reference palette, fixed order
+    "matched": ("train = test fps", "#257de0"),
+    "cross": ("train 64 tick → test fps", "#f47230"),
+}
+TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+DEFAULT_METRICS = ["match_roc_auc", "match_pr_auc", "match_cheater_f1", "match_accuracy",
+                   "match_true_fpr", "elimination_roc_auc"]
+LABELS = {
+    "match_roc_auc": "Player-match ROC-AUC", "match_pr_auc": "Player-match PR-AUC",
+    "match_cheater_f1": "Cheater F1 (match)", "match_accuracy": "Accuracy (match)",
+    "match_true_fpr": "False-positive rate (match)", "match_f1_w": "Weighted F1 (paper)",
+    "match_cheater_recall": "Cheater recall (match)", "match_cheater_precision": "Cheater precision",
+    "elimination_roc_auc": "Elimination ROC-AUC", "window_roc_auc": "Window ROC-AUC",
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sweep_dir")
+    ap.add_argument("--metrics", default=",".join(DEFAULT_METRICS))
+    a = ap.parse_args()
+    df = pd.read_csv(os.path.join(a.sweep_dir, "results.csv"))
+    metrics = a.metrics.split(",")
+
+    curves = {}
+    for fam in SERIES:
+        sub = df[df.family.isin([fam, "both"])]
+        if sub.empty:
+            continue
+        curves[fam] = sub.groupby("test_fps")[metrics].agg(["mean", "std"]).sort_index()
+    n_seeds = df.seed.nunique()
+
+    ncol = 3
+    nrow = (len(metrics) + ncol - 1) // ncol
+    fig, axes = plt.subplots(nrow, ncol, figsize=(4.2 * ncol, 3.2 * nrow), squeeze=False)
+    for ax, m in zip(axes.flat, metrics):
+        for fam, g in curves.items():
+            label, color = SERIES[fam]
+            x = g.index.values
+            mu, sd = g[(m, "mean")].values, g[(m, "std")].fillna(0).values
+            ax.fill_between(x, mu - sd, mu + sd, color=color, alpha=0.15, linewidth=0)
+            ax.plot(x, mu, color=color, linewidth=2, marker="o", markersize=5,
+                    markeredgecolor="white", markeredgewidth=1.5, label=label)
+        ax.set_title(LABELS.get(m, m), fontsize=10, color=TEXT, loc="left")
+        ax.set_xscale("log", base=2)
+        ticks = sorted(df.test_fps.unique())
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([f"{t:g}" for t in ticks], fontsize=8, color=TEXT2)
+        ax.minorticks_off()
+        ax.tick_params(axis="y", labelsize=8, colors=TEXT2)
+        ax.grid(True, color=GRID, linewidth=0.8)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+        for s in ("left", "bottom"):
+            ax.spines[s].set_color(GRID)
+        ax.set_xlabel("sampling rate [fps]  (64 = server tick)", fontsize=8, color=TEXT2)
+    for ax in list(axes.flat)[len(metrics):]:
+        ax.axis("off")
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=9,
+               bbox_to_anchor=(0.5, 1.0))
+    fig.suptitle(f"XGuardian vs. trajectory sampling rate (mean ± std, {n_seeds} seed(s))",
+                 y=1.05, fontsize=11, color=TEXT)
+    fig.tight_layout()
+    out = os.path.join(a.sweep_dir, "downsampling.png")
+    fig.savefig(out, dpi=150, bbox_inches="tight", facecolor="white")
+    table = {fam: g.xs("mean", axis=1, level=1).round(3) for fam, g in curves.items()}
+    for fam, t in table.items():
+        print(f"\n== {fam}: {SERIES[fam][0].replace('→', '->')}\n{t.to_string()}")
+        t.to_csv(os.path.join(a.sweep_dir, f"summary_{fam}.csv"))
+    print(f"\nplot -> {out}")
+
+
+if __name__ == "__main__":
+    main()

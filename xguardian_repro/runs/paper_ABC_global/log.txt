@@ -1,0 +1,49 @@
+[19:26:42] train(A) @ 64 fps: 10334 eliminations (2385 cheating), 1819 player-matches (108 cheater), 971 matches
+[19:26:42] val(B) @ 64 fps: 10569 eliminations (2760 cheating), 1786 player-matches (115 cheater), 944 matches
+[19:26:42] test(C) @ 64 fps: 11068 eliminations (2900 cheating), 1881 player-matches (127 cheater), 988 matches
+[19:26:43] features ['tick', 'isFiring', 'isKilling', 'velocity_x', 'velocity_y', 'acceleration_x', 'acceleration_y', 'angle_change']; frames/sample train=96 val=96 test=96; windows train=992059 val=1014619 test=1062523
+[19:26:43] GRU-CNN trainable params: 57217
+[19:26:43] window class weights [0.6500198245048523, 2.1664462089538574]
+[19:27:01] [gru-cnn] ep   1 loss 0.6695 val_loss 0.6665 lr 1.0e-03 * (16.9s)
+[19:27:50] [gru-cnn] ep   4 loss 0.6604 val_loss 0.6619 lr 1.0e-03 * (16.1s)
+[19:28:08] [gru-cnn] ep   5 loss 0.6589 val_loss 0.6683 lr 1.0e-03   (17.5s)
+[19:30:04] [gru-cnn] ep  10 loss 0.6520 val_loss 0.6871 lr 1.0e-03   (24.4s)
+[19:31:39] [gru-cnn] ep  15 loss 0.6465 val_loss 0.6766 lr 1.0e-03   (19.7s)
+[19:33:29] [gru-cnn] ep  20 loss 0.6423 val_loss 0.6786 lr 1.0e-03   (23.6s)
+[19:35:27] [gru-cnn] ep  25 loss 0.6359 val_loss 0.6837 lr 5.0e-04   (27.8s)
+[19:37:19] [gru-cnn] ep  30 loss 0.6320 val_loss 0.6834 lr 5.0e-04   (19.3s)
+[19:39:23] [gru-cnn] ep  35 loss 0.6299 val_loss 0.6876 lr 5.0e-04   (25.3s)
+[19:41:19] [gru-cnn] ep  40 loss 0.6279 val_loss 0.6833 lr 5.0e-04   (23.2s)
+[19:43:17] [gru-cnn] ep  45 loss 0.6244 val_loss 0.6934 lr 2.5e-04   (22.7s)
+[19:45:14] [gru-cnn] ep  50 loss 0.6222 val_loss 0.7029 lr 2.5e-04   (20.9s)
+[19:46:47] [gru-cnn] early stop at epoch 54 (best val_loss 0.6619)
+[19:46:54] aggregation MLP inputs 196, params 6849
+[19:46:54] [agg] ep   1 loss 0.8021 val_loss 0.6822 lr 1.0e-03 * (0.1s)
+[19:46:54] [agg] ep   2 loss 0.6945 val_loss 0.6696 lr 1.0e-03 * (0.1s)
+[19:46:54] [agg] ep   4 loss 0.6573 val_loss 0.6189 lr 1.0e-03 * (0.1s)
+[19:46:54] [agg] ep   5 loss 0.6425 val_loss 0.6559 lr 1.0e-03   (0.1s)
+[19:46:55] [agg] ep   7 loss 0.6210 val_loss 0.6061 lr 1.0e-03 * (0.1s)
+[19:46:55] [agg] ep   8 loss 0.6139 val_loss 0.5895 lr 1.0e-03 * (0.1s)
+[19:46:55] [agg] ep  10 loss 0.6058 val_loss 0.6272 lr 1.0e-03   (0.1s)
+[19:46:55] [agg] ep  11 loss 0.6001 val_loss 0.5889 lr 1.0e-03 * (0.1s)
+[19:46:55] [agg] ep  15 loss 0.5890 val_loss 0.5884 lr 1.0e-03 * (0.1s)
+[19:46:55] [agg] ep  16 loss 0.5918 val_loss 0.5497 lr 1.0e-03 * (0.1s)
+[19:46:56] [agg] ep  20 loss 0.5828 val_loss 0.6189 lr 1.0e-03   (0.1s)
+[19:46:56] [agg] ep  25 loss 0.5726 val_loss 0.6379 lr 1.0e-03   (0.1s)
+[19:46:57] [agg] ep  30 loss 0.5702 val_loss 0.5356 lr 1.0e-03 * (0.1s)
+[19:46:57] [agg] ep  35 loss 0.5645 val_loss 0.5775 lr 1.0e-03   (0.1s)
+[19:46:58] [agg] ep  40 loss 0.5629 val_loss 0.6221 lr 1.0e-03   (0.1s)
+[19:46:58] [agg] ep  45 loss 0.5594 val_loss 0.5816 lr 1.0e-03   (0.1s)
+[19:46:59] [agg] ep  50 loss 0.5533 val_loss 0.5987 lr 1.0e-03   (0.1s)
+[19:46:59] [agg] ep  55 loss 0.5507 val_loss 0.5570 lr 1.0e-03   (0.1s)
+[19:47:00] [agg] ep  60 loss 0.5495 val_loss 0.5748 lr 1.0e-03   (0.1s)
+[19:47:01] [agg] ep  65 loss 0.5593 val_loss 0.6331 lr 1.0e-03   (0.1s)
+[19:47:01] [agg] ep  70 loss 0.5539 val_loss 0.6360 lr 1.0e-03   (0.1s)
+[19:47:02] [agg] ep  75 loss 0.5420 val_loss 0.6025 lr 1.0e-03   (0.1s)
+[19:47:02] [agg] ep  80 loss 0.5401 val_loss 0.5620 lr 1.0e-03   (0.1s)
+[19:47:02] [agg] early stop at epoch 80 (best val_loss 0.5356)
+[19:47:02] elimination threshold (max F1 on val) = 0.4888
+[19:47:03]     train@64  MATCH acc 0.875 paperFPR 0.045 P_w 0.955 F1_w 0.902 | cheater P 0.315 R 0.935 F1 0.471 trueFPR 0.129 AUC 0.945 | ELIM AUC 0.782 | WIN AUC 0.647
+[19:47:03]       val@64  MATCH acc 0.866 paperFPR 0.051 P_w 0.949 F1_w 0.894 | cheater P 0.312 R 0.904 F1 0.464 trueFPR 0.137 AUC 0.938 | ELIM AUC 0.756 | WIN AUC 0.618
+[19:47:03]      test@64  MATCH acc 0.870 paperFPR 0.062 P_w 0.938 F1_w 0.894 | cheater P 0.316 R 0.795 F1 0.452 trueFPR 0.125 AUC 0.914 | ELIM AUC 0.741 | WIN AUC 0.619
+[19:47:03] done in 20.4 min -> runs/paper_ABC_global
