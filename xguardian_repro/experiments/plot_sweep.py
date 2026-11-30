@@ -16,14 +16,15 @@ SERIES = {  # categorical slots 1 and 2 of the reference palette, fixed order
     "cross": ("train 64 tick → test fps", "#f47230"),
 }
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
-DEFAULT_METRICS = ["match_roc_auc", "match_pr_auc", "match_cheater_f1", "match_accuracy",
-                   "match_true_fpr", "elimination_roc_auc"]
+DEFAULT_METRICS = ["match_roc_auc", "match_tpr_at_fpr10", "match_pr_auc", "elimination_roc_auc",
+                   "match_accuracy", "match_true_fpr"]
 LABELS = {
     "match_roc_auc": "Player-match ROC-AUC", "match_pr_auc": "Player-match PR-AUC",
     "match_cheater_f1": "Cheater F1 (match)", "match_accuracy": "Accuracy (match)",
     "match_true_fpr": "False-positive rate (match)", "match_f1_w": "Weighted F1 (paper)",
     "match_cheater_recall": "Cheater recall (match)", "match_cheater_precision": "Cheater precision",
     "elimination_roc_auc": "Elimination ROC-AUC", "window_roc_auc": "Window ROC-AUC",
+    "match_tpr_at_fpr10": "Cheaters caught at 10% FPR", "match_tpr_at_fpr05": "Cheaters caught at 5% FPR",
 }
 
 
@@ -33,6 +34,13 @@ def main():
     ap.add_argument("--metrics", default=",".join(DEFAULT_METRICS))
     a = ap.parse_args()
     df = pd.read_csv(os.path.join(a.sweep_dir, "results.csv"))
+    tpr_csv = os.path.join(a.sweep_dir, "results_tpr.csv")   # from experiments/eval_saved.py
+    if os.path.exists(tpr_csv):
+        t = pd.read_csv(tpr_csv)
+        t["family"] = t.family.where(~((t.family == "cross") & (t.test_fps == t.train_fps)), "both")
+        new = [c for c in t.columns if c.startswith("match_tpr_at_fpr") and c not in df.columns]
+        df = df.merge(t[["family", "seed", "train_fps", "test_fps"] + new],
+                      on=["family", "seed", "train_fps", "test_fps"], how="left")
     metrics = a.metrics.split(",")
 
     curves = {}
@@ -56,7 +64,7 @@ def main():
                     markeredgecolor="white", markeredgewidth=1.5, label=label)
         ax.set_title(LABELS.get(m, m), fontsize=10, color=TEXT, loc="left")
         ax.set_xscale("log", base=2)
-        ticks = sorted(df.test_fps.unique())
+        ticks = [t for t in sorted(df.test_fps.unique()) if t not in (32, 64)]   # avoid 30/32, 60/64 overlap
         ax.set_xticks(ticks)
         ax.set_xticklabels([f"{t:g}" for t in ticks], fontsize=8, color=TEXT2)
         ax.minorticks_off()
@@ -66,7 +74,7 @@ def main():
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color(GRID)
-        ax.set_xlabel("sampling rate [fps]  (64 = server tick)", fontsize=8, color=TEXT2)
+        ax.set_xlabel("sampling rate [fps]  (unlabeled points: 32, 64 = server tick)", fontsize=8, color=TEXT2)
     for ax in list(axes.flat)[len(metrics):]:
         ax.axis("off")
     handles, labels = axes.flat[0].get_legend_handles_labels()

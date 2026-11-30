@@ -10,3 +10,6 @@ __pycache__/
 xguardian_repro/data/zenodo/
 xguardian_repro/data/cache/
 xguardian_repro/zip_listing.txt
+
+# predykcje per eliminacja ze sweepu (16 MB, odtwarzalne z wag .pt)
+xguardian_repro/runs/sweep_*/*/elimination_predictions_test.csv

@@ -1,0 +1,49 @@
+[22:38:38] train(A) @ 12 fps: 10334 eliminations (2385 cheating), 1819 player-matches (108 cheater), 971 matches
+[22:38:38] val(B) @ 12 fps: 10569 eliminations (2760 cheating), 1786 player-matches (115 cheater), 944 matches
+[22:38:38] test(C) @ 12 fps: 11068 eliminations (2900 cheating), 1881 player-matches (127 cheater), 988 matches
+[22:38:38] features ['tick', 'isFiring', 'isKilling', 'velocity_x', 'velocity_y', 'acceleration_x', 'acceleration_y', 'angle_change']; frames/sample train=16 val=16 test=16; windows train=113674 val=116259 test=121748
+[22:38:38] GRU-CNN trainable params: 57217
+[22:38:38] window class weights [0.6500188708305359, 2.166456937789917]
+[22:38:41] [gru-cnn] ep   1 loss 0.6586 val_loss 0.6375 lr 1.0e-03 * (2.3s)
+[22:38:43] [gru-cnn] ep   2 loss 0.6486 val_loss 0.6288 lr 1.0e-03 * (2.2s)
+[22:38:49] [gru-cnn] ep   5 loss 0.6333 val_loss 0.6617 lr 1.0e-03   (2.1s)
+[22:38:59] [gru-cnn] ep  10 loss 0.6075 val_loss 0.6429 lr 1.0e-03   (2.0s)
+[22:39:09] [gru-cnn] ep  15 loss 0.5767 val_loss 0.6937 lr 1.0e-03   (2.0s)
+[22:39:20] [gru-cnn] ep  20 loss 0.5520 val_loss 0.7019 lr 1.0e-03   (2.0s)
+[22:39:30] [gru-cnn] ep  25 loss 0.5183 val_loss 0.7156 lr 5.0e-04   (2.0s)
+[22:39:40] [gru-cnn] ep  30 loss 0.5043 val_loss 0.7589 lr 5.0e-04   (2.0s)
+[22:39:50] [gru-cnn] ep  35 loss 0.4919 val_loss 0.7542 lr 5.0e-04   (2.0s)
+[22:40:01] [gru-cnn] ep  40 loss 0.4826 val_loss 0.7878 lr 5.0e-04   (2.1s)
+[22:40:12] [gru-cnn] ep  45 loss 0.4661 val_loss 0.7781 lr 2.5e-04   (2.4s)
+[22:40:22] [gru-cnn] ep  50 loss 0.4592 val_loss 0.8028 lr 2.5e-04   (2.0s)
+[22:40:26] [gru-cnn] early stop at epoch 52 (best val_loss 0.6288)
+[22:40:27] aggregation MLP inputs 196, params 6849
+[22:40:27] [agg] ep   1 loss 0.7155 val_loss 0.6950 lr 1.0e-03 * (0.1s)
+[22:40:27] [agg] ep   2 loss 0.6706 val_loss 0.6917 lr 1.0e-03 * (0.1s)
+[22:40:27] [agg] ep   3 loss 0.6568 val_loss 0.6379 lr 1.0e-03 * (0.1s)
+[22:40:27] [agg] ep   5 loss 0.6461 val_loss 0.6947 lr 1.0e-03   (0.1s)
+[22:40:27] [agg] ep   9 loss 0.6375 val_loss 0.6161 lr 1.0e-03 * (0.1s)
+[22:40:27] [agg] ep  10 loss 0.6329 val_loss 0.6560 lr 1.0e-03   (0.1s)
+[22:40:27] [agg] ep  15 loss 0.6277 val_loss 0.6590 lr 1.0e-03   (0.1s)
+[22:40:28] [agg] ep  20 loss 0.6232 val_loss 0.6171 lr 1.0e-03   (0.1s)
+[22:40:28] [agg] ep  23 loss 0.6220 val_loss 0.6126 lr 1.0e-03 * (0.1s)
+[22:40:28] [agg] ep  25 loss 0.6201 val_loss 0.6654 lr 1.0e-03   (0.1s)
+[22:40:28] [agg] ep  29 loss 0.6185 val_loss 0.6008 lr 1.0e-03 * (0.1s)
+[22:40:28] [agg] ep  30 loss 0.6132 val_loss 0.6289 lr 1.0e-03   (0.1s)
+[22:40:29] [agg] ep  35 loss 0.6094 val_loss 0.5985 lr 1.0e-03 * (0.1s)
+[22:40:29] [agg] ep  40 loss 0.6038 val_loss 0.6015 lr 1.0e-03   (0.1s)
+[22:40:29] [agg] ep  45 loss 0.6004 val_loss 0.6581 lr 1.0e-03   (0.1s)
+[22:40:29] [agg] ep  50 loss 0.5979 val_loss 0.6338 lr 1.0e-03   (0.1s)
+[22:40:30] [agg] ep  55 loss 0.5873 val_loss 0.6324 lr 1.0e-03   (0.1s)
+[22:40:30] [agg] ep  60 loss 0.5858 val_loss 0.6269 lr 1.0e-03   (0.1s)
+[22:40:30] [agg] ep  65 loss 0.5831 val_loss 0.6404 lr 1.0e-03   (0.1s)
+[22:40:30] [agg] ep  70 loss 0.5826 val_loss 0.6475 lr 1.0e-03   (0.0s)
+[22:40:31] [agg] ep  75 loss 0.5778 val_loss 0.6836 lr 1.0e-03   (0.1s)
+[22:40:31] [agg] ep  80 loss 0.5737 val_loss 0.6503 lr 1.0e-03   (0.1s)
+[22:40:31] [agg] ep  85 loss 0.5714 val_loss 0.6109 lr 1.0e-03   (0.1s)
+[22:40:31] [agg] early stop at epoch 85 (best val_loss 0.5985)
+[22:40:31] elimination threshold (max F1 on val) = 0.4137
+[22:40:32]     train@12  MATCH acc 0.746 paperFPR 0.051 P_w 0.949 F1_w 0.813 | cheater P 0.186 R 0.972 F1 0.312 trueFPR 0.268 AUC 0.898 | ELIM AUC 0.738 | WIN AUC 0.674
+[22:40:32]       val@12  MATCH acc 0.725 paperFPR 0.068 P_w 0.932 F1_w 0.795 | cheater P 0.169 R 0.835 F1 0.281 trueFPR 0.282 AUC 0.843 | ELIM AUC 0.689 | WIN AUC 0.658
+[22:40:32]      test@12  MATCH acc 0.717 paperFPR 0.077 P_w 0.923 F1_w 0.787 | cheater P 0.164 R 0.780 F1 0.271 trueFPR 0.288 AUC 0.796 | ELIM AUC 0.666 | WIN AUC 0.645
+[22:40:32] done in 1.9 min -> runs/sweep_paper\matched_fps12_seed0

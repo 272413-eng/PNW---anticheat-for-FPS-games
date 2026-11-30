@@ -1,0 +1,50 @@
+[00:25:26] train(A) @ 12 fps: 10334 eliminations (2385 cheating), 1819 player-matches (108 cheater), 971 matches
+[00:25:26] val(B) @ 12 fps: 10569 eliminations (2760 cheating), 1786 player-matches (115 cheater), 944 matches
+[00:25:26] test(C) @ 12 fps: 11068 eliminations (2900 cheating), 1881 player-matches (127 cheater), 988 matches
+[00:25:26] features ['tick', 'isFiring', 'isKilling', 'velocity_x', 'velocity_y', 'acceleration_x', 'acceleration_y', 'angle_change']; frames/sample train=16 val=16 test=16; windows train=113674 val=116259 test=121748
+[00:25:26] GRU-CNN trainable params: 57217
+[00:25:26] window class weights [0.6500188708305359, 2.166456937789917]
+[00:25:29] [gru-cnn] ep   1 loss 0.6571 val_loss 0.6829 lr 1.0e-03 * (2.5s)
+[00:25:31] [gru-cnn] ep   2 loss 0.6465 val_loss 0.6577 lr 1.0e-03 * (2.2s)
+[00:25:38] [gru-cnn] ep   5 loss 0.6328 val_loss 0.6485 lr 1.0e-03 * (2.2s)
+[00:25:40] [gru-cnn] ep   6 loss 0.6275 val_loss 0.6426 lr 1.0e-03 * (2.2s)
+[00:25:49] [gru-cnn] ep  10 loss 0.6039 val_loss 0.6869 lr 1.0e-03   (2.2s)
+[00:26:00] [gru-cnn] ep  15 loss 0.5728 val_loss 0.6604 lr 1.0e-03   (2.3s)
+[00:26:11] [gru-cnn] ep  20 loss 0.5486 val_loss 0.7022 lr 1.0e-03   (2.3s)
+[00:26:22] [gru-cnn] ep  25 loss 0.5221 val_loss 0.7319 lr 1.0e-03   (2.2s)
+[00:26:33] [gru-cnn] ep  30 loss 0.4924 val_loss 0.7485 lr 5.0e-04   (2.2s)
+[00:26:44] [gru-cnn] ep  35 loss 0.4792 val_loss 0.7511 lr 5.0e-04   (2.3s)
+[00:26:55] [gru-cnn] ep  40 loss 0.4712 val_loss 0.7701 lr 5.0e-04   (2.3s)
+[00:27:06] [gru-cnn] ep  45 loss 0.4630 val_loss 0.7776 lr 5.0e-04   (2.3s)
+[00:27:18] [gru-cnn] ep  50 loss 0.4457 val_loss 0.7904 lr 2.5e-04   (2.6s)
+[00:27:29] [gru-cnn] ep  55 loss 0.4406 val_loss 0.8258 lr 2.5e-04   (2.2s)
+[00:27:31] [gru-cnn] early stop at epoch 56 (best val_loss 0.6426)
+[00:27:32] aggregation MLP inputs 196, params 6849
+[00:27:32] [agg] ep   1 loss 0.7035 val_loss 0.6845 lr 1.0e-03 * (0.1s)
+[00:27:32] [agg] ep   2 loss 0.6769 val_loss 0.6666 lr 1.0e-03 * (0.1s)
+[00:27:32] [agg] ep   3 loss 0.6653 val_loss 0.6662 lr 1.0e-03 * (0.1s)
+[00:27:32] [agg] ep   5 loss 0.6415 val_loss 0.6514 lr 1.0e-03 * (0.1s)
+[00:27:32] [agg] ep   6 loss 0.6380 val_loss 0.6321 lr 1.0e-03 * (0.1s)
+[00:27:32] [agg] ep   8 loss 0.6315 val_loss 0.6029 lr 1.0e-03 * (0.1s)
+[00:27:32] [agg] ep  10 loss 0.6259 val_loss 0.6425 lr 1.0e-03   (0.1s)
+[00:27:32] [agg] ep  15 loss 0.6166 val_loss 0.6052 lr 1.0e-03   (0.1s)
+[00:27:33] [agg] ep  19 loss 0.6079 val_loss 0.5890 lr 1.0e-03 * (0.1s)
+[00:27:33] [agg] ep  20 loss 0.6067 val_loss 0.6345 lr 1.0e-03   (0.1s)
+[00:27:33] [agg] ep  25 loss 0.5907 val_loss 0.6613 lr 1.0e-03   (0.1s)
+[00:27:33] [agg] ep  30 loss 0.5894 val_loss 0.5858 lr 1.0e-03 * (0.1s)
+[00:27:34] [agg] ep  35 loss 0.5738 val_loss 0.6325 lr 1.0e-03   (0.1s)
+[00:27:34] [agg] ep  40 loss 0.5681 val_loss 0.6358 lr 1.0e-03   (0.1s)
+[00:27:34] [agg] ep  45 loss 0.5654 val_loss 0.6293 lr 1.0e-03   (0.1s)
+[00:27:34] [agg] ep  50 loss 0.5629 val_loss 0.6828 lr 1.0e-03   (0.1s)
+[00:27:35] [agg] ep  55 loss 0.5597 val_loss 0.6638 lr 1.0e-03   (0.1s)
+[00:27:35] [agg] ep  60 loss 0.5492 val_loss 0.6273 lr 1.0e-03   (0.1s)
+[00:27:35] [agg] ep  65 loss 0.5446 val_loss 0.6182 lr 1.0e-03   (0.1s)
+[00:27:36] [agg] ep  70 loss 0.5437 val_loss 0.6276 lr 1.0e-03   (0.1s)
+[00:27:36] [agg] ep  75 loss 0.5335 val_loss 0.6197 lr 1.0e-03   (0.1s)
+[00:27:36] [agg] ep  80 loss 0.5359 val_loss 0.5957 lr 1.0e-03   (0.1s)
+[00:27:36] [agg] early stop at epoch 80 (best val_loss 0.5858)
+[00:27:36] elimination threshold (max F1 on val) = 0.4043
+[00:27:37]     train@12  MATCH acc 0.815 paperFPR 0.048 P_w 0.952 F1_w 0.861 | cheater P 0.238 R 0.963 F1 0.382 trueFPR 0.195 AUC 0.929 | ELIM AUC 0.770 | WIN AUC 0.709
+[00:27:37]       val@12  MATCH acc 0.788 paperFPR 0.069 P_w 0.931 F1_w 0.839 | cheater P 0.203 R 0.783 F1 0.322 trueFPR 0.212 AUC 0.869 | ELIM AUC 0.704 | WIN AUC 0.662
+[00:27:37]      test@12  MATCH acc 0.776 paperFPR 0.076 P_w 0.924 F1_w 0.829 | cheater P 0.196 R 0.748 F1 0.311 trueFPR 0.222 AUC 0.819 | ELIM AUC 0.677 | WIN AUC 0.651
+[00:27:37] done in 2.2 min -> runs/sweep_paper\matched_fps12_seed1

@@ -15,6 +15,7 @@ plus narzędzia do sprawdzania zależności **częstotliwość próbkowania traj
 | `xguardian/pipeline.py` | okna → GRU-CNN → MLP per eliminacja → RandomForest per gracz-mecz, metryki |
 | `run_xguardian.py` | pojedynczy run (CLI) |
 | `experiments/sweep_downsampling.py` | sweep po fps × seed → `results.csv` |
+| `experiments/eval_saved.py` | ponowna ewaluacja zapisanych modeli sweepu → `results_tpr.csv` (TPR przy 5/10% FPR) |
 | `experiments/plot_sweep.py` | wykres metryk vs fps |
 | `check_features.py` | test: przy 64 fps cechy == oficjalne cechy z CSV |
 
@@ -62,6 +63,11 @@ python run_xguardian.py --out runs/cross --extra-test-fps 60,30,24,16,8
 # 4) pełny sweep (matched + cross), szybki profil, 3 seedy, potem wykres
 python experiments/sweep_downsampling.py --out runs/sweep_fast --profile fast --seeds 0,1,2
 python experiments/plot_sweep.py runs/sweep_fast
+
+# 5) sweep z wynikami w PODSUMOWANIE.md (profil paper, ~6 h na RTX 3060) + TPR przy 10% FPR
+python experiments/sweep_downsampling.py --out runs/sweep_paper --profile paper --seeds 0,1,2 --family both
+python experiments/eval_saved.py runs/sweep_paper
+python experiments/plot_sweep.py runs/sweep_paper
 ```
 
 Profile: `paper` = batch 256, EarlyStopping 50, ReduceLR 20 (≈17 s/epokę przy 64 fps na RTX 3060);
@@ -103,10 +109,11 @@ Zweryfikowane:
   Pipeline raportuje oba: `paper_fpr` (do porównania z papierem) i `true_fpr` = FP/(FP+TN) dla
   uczciwych graczy, plus precision/recall/F1 klasy *cheater* oraz ROC-AUC/PR-AUC (bez progu –
   najlepsze do krzywej fps→skuteczność).
-* **Okienkowanie.** Oryginał tnie okna po sklejonych próbkach, więc 5 z ~91 okien na próbkę
-  zachodzi na sąsiednią eliminację. Przy 64 fps to ~5%, ale przy 16 fps już ~25% okien → zaburza
-  badanie downsamplingu. Domyślnie `per_sample` (okna nie przekraczają granic), `--windowing global`
-  = wierne odtworzenie.
+* **Okienkowanie.** Oryginał tnie okna po sklejonych próbkach, więc 5 okien na próbkę
+  zaczyna się w poprzedniej eliminacji. Przy 64 fps to ~5%, ale przy 16 fps już ~25% okien → zaburza
+  badanie downsamplingu. Co ważniejsze, przez cechę `tick` te okna przenoszą **odstęp od poprzedniego
+  killa** – tempo zabijania, które samo daje AUC 0.93 (szczegóły: `PODSUMOWANIE.md`, sekcja 3).
+  Domyślnie `per_sample` (okna nie przekraczają granic), `--windowing global` = wierne odtworzenie.
 * **Cecha `tick`** = surowy numer ticka w meczu (standaryzowany) – tak jak w papierze (Tab. 5).
 * **RandomForest** na poziomie meczu jest uczony na predykcjach ze zbioru treningowego (jak w
   oryginale); `--match-fit val` uczy go na walidacji.

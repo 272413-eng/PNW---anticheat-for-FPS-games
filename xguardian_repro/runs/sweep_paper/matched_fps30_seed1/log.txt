@@ -1,0 +1,61 @@
+[00:05:32] train(A) @ 30 fps: 10334 eliminations (2385 cheating), 1819 player-matches (108 cheater), 971 matches
+[00:05:32] val(B) @ 30 fps: 10569 eliminations (2760 cheating), 1786 player-matches (115 cheater), 944 matches
+[00:05:32] test(C) @ 30 fps: 11068 eliminations (2900 cheating), 1881 player-matches (127 cheater), 988 matches
+[00:05:32] features ['tick', 'isFiring', 'isKilling', 'velocity_x', 'velocity_y', 'acceleration_x', 'acceleration_y', 'angle_change']; frames/sample train=43 val=43 test=43; windows train=392692 val=401622 test=420584
+[00:05:32] GRU-CNN trainable params: 57217
+[00:05:32] window class weights [0.6500188708305359, 2.166456937789917]
+[00:05:40] [gru-cnn] ep   1 loss 0.6626 val_loss 0.6422 lr 1.0e-03 * (7.7s)
+[00:06:11] [gru-cnn] ep   5 loss 0.6476 val_loss 0.6756 lr 1.0e-03   (7.8s)
+[00:06:49] [gru-cnn] ep  10 loss 0.6345 val_loss 0.6756 lr 1.0e-03   (7.6s)
+[00:07:27] [gru-cnn] ep  15 loss 0.6223 val_loss 0.6954 lr 1.0e-03   (7.6s)
+[00:08:05] [gru-cnn] ep  20 loss 0.6112 val_loss 0.6730 lr 1.0e-03   (7.9s)
+[00:08:43] [gru-cnn] ep  25 loss 0.5972 val_loss 0.6837 lr 5.0e-04   (7.6s)
+[00:09:22] [gru-cnn] ep  30 loss 0.5915 val_loss 0.6837 lr 5.0e-04   (7.7s)
+[00:10:00] [gru-cnn] ep  35 loss 0.5863 val_loss 0.6894 lr 5.0e-04   (7.9s)
+[00:10:38] [gru-cnn] ep  40 loss 0.5818 val_loss 0.6988 lr 5.0e-04   (7.6s)
+[00:11:17] [gru-cnn] ep  45 loss 0.5746 val_loss 0.6996 lr 2.5e-04   (7.7s)
+[00:11:55] [gru-cnn] ep  50 loss 0.5711 val_loss 0.7077 lr 2.5e-04   (7.6s)
+[00:12:02] [gru-cnn] early stop at epoch 51 (best val_loss 0.6422)
+[00:12:04] aggregation MLP inputs 196, params 6849
+[00:12:04] [agg] ep   1 loss 0.7155 val_loss 0.6893 lr 1.0e-03 * (0.1s)
+[00:12:04] [agg] ep   2 loss 0.6909 val_loss 0.6777 lr 1.0e-03 * (0.1s)
+[00:12:04] [agg] ep   3 loss 0.6841 val_loss 0.6534 lr 1.0e-03 * (0.1s)
+[00:12:04] [agg] ep   5 loss 0.6667 val_loss 0.6728 lr 1.0e-03   (0.1s)
+[00:12:04] [agg] ep   8 loss 0.6525 val_loss 0.6511 lr 1.0e-03 * (0.1s)
+[00:12:04] [agg] ep   9 loss 0.6484 val_loss 0.6419 lr 1.0e-03 * (0.1s)
+[00:12:04] [agg] ep  10 loss 0.6457 val_loss 0.6349 lr 1.0e-03 * (0.1s)
+[00:12:05] [agg] ep  14 loss 0.6407 val_loss 0.6259 lr 1.0e-03 * (0.1s)
+[00:12:05] [agg] ep  15 loss 0.6383 val_loss 0.6121 lr 1.0e-03 * (0.1s)
+[00:12:05] [agg] ep  20 loss 0.6359 val_loss 0.6251 lr 1.0e-03   (0.1s)
+[00:12:05] [agg] ep  25 loss 0.6351 val_loss 0.6151 lr 1.0e-03   (0.1s)
+[00:12:06] [agg] ep  30 loss 0.6286 val_loss 0.6581 lr 1.0e-03   (0.1s)
+[00:12:06] [agg] ep  35 loss 0.6313 val_loss 0.6094 lr 1.0e-03 * (0.1s)
+[00:12:06] [agg] ep  40 loss 0.6288 val_loss 0.6727 lr 1.0e-03   (0.1s)
+[00:12:06] [agg] ep  45 loss 0.6280 val_loss 0.6501 lr 1.0e-03   (0.1s)
+[00:12:07] [agg] ep  50 loss 0.6233 val_loss 0.6232 lr 1.0e-03   (0.1s)
+[00:12:07] [agg] ep  55 loss 0.6162 val_loss 0.6372 lr 1.0e-03   (0.1s)
+[00:12:07] [agg] ep  57 loss 0.6188 val_loss 0.6064 lr 1.0e-03 * (0.1s)
+[00:12:07] [agg] ep  60 loss 0.6217 val_loss 0.6403 lr 1.0e-03   (0.1s)
+[00:12:08] [agg] ep  65 loss 0.6172 val_loss 0.6876 lr 1.0e-03   (0.1s)
+[00:12:08] [agg] ep  70 loss 0.6151 val_loss 0.6064 lr 1.0e-03   (0.1s)
+[00:12:08] [agg] ep  75 loss 0.6110 val_loss 0.6267 lr 1.0e-03   (0.1s)
+[00:12:08] [agg] ep  80 loss 0.6114 val_loss 0.6388 lr 1.0e-03   (0.1s)
+[00:12:09] [agg] ep  85 loss 0.6145 val_loss 0.6307 lr 1.0e-03   (0.1s)
+[00:12:09] [agg] ep  90 loss 0.6059 val_loss 0.6148 lr 1.0e-03   (0.1s)
+[00:12:09] [agg] ep  94 loss 0.6024 val_loss 0.5931 lr 1.0e-03 * (0.1s)
+[00:12:09] [agg] ep  95 loss 0.6056 val_loss 0.6219 lr 1.0e-03   (0.1s)
+[00:12:10] [agg] ep 100 loss 0.6017 val_loss 0.6495 lr 1.0e-03   (0.1s)
+[00:12:10] [agg] ep 105 loss 0.6008 val_loss 0.6387 lr 1.0e-03   (0.1s)
+[00:12:10] [agg] ep 110 loss 0.5978 val_loss 0.6490 lr 1.0e-03   (0.1s)
+[00:12:11] [agg] ep 115 loss 0.5991 val_loss 0.6552 lr 1.0e-03   (0.1s)
+[00:12:11] [agg] ep 120 loss 0.5950 val_loss 0.6201 lr 1.0e-03   (0.1s)
+[00:12:11] [agg] ep 125 loss 0.5938 val_loss 0.6527 lr 1.0e-03   (0.1s)
+[00:12:11] [agg] ep 130 loss 0.5982 val_loss 0.6342 lr 1.0e-03   (0.1s)
+[00:12:12] [agg] ep 135 loss 0.5930 val_loss 0.6613 lr 1.0e-03   (0.1s)
+[00:12:12] [agg] ep 140 loss 0.5898 val_loss 0.6402 lr 1.0e-03   (0.1s)
+[00:12:12] [agg] early stop at epoch 144 (best val_loss 0.5931)
+[00:12:12] elimination threshold (max F1 on val) = 0.4029
+[00:12:13]     train@30  MATCH acc 0.741 paperFPR 0.052 P_w 0.948 F1_w 0.809 | cheater P 0.182 R 0.963 F1 0.306 trueFPR 0.274 AUC 0.888 | ELIM AUC 0.741 | WIN AUC 0.649
+[00:12:13]       val@30  MATCH acc 0.717 paperFPR 0.069 P_w 0.931 F1_w 0.789 | cheater P 0.165 R 0.835 F1 0.275 trueFPR 0.291 AUC 0.841 | ELIM AUC 0.690 | WIN AUC 0.635
+[00:12:13]      test@30  MATCH acc 0.708 paperFPR 0.077 P_w 0.923 F1_w 0.781 | cheater P 0.161 R 0.787 F1 0.267 trueFPR 0.298 AUC 0.789 | ELIM AUC 0.662 | WIN AUC 0.628
+[00:12:13] done in 6.7 min -> runs/sweep_paper\matched_fps30_seed1
