@@ -1,0 +1,16 @@
+{
+  "count": 4,
+  "url": "https://zenodo.org/api/records/17838584/files/XGuardian_raw.tar.zst.part.001/content",
+  "part_size": 48318382080,
+  "publisher_part_checksum": "md5:5bc4e87869bf7cc737d72f3e55cf592b",
+  "max_transfer_bytes": 2147483648,
+  "chunk_bytes": 16777216,
+  "max_zstd_window_bytes": 1073741824,
+  "max_tar_expanded_bytes": 4294967296,
+  "max_tar_members": 100,
+  "max_zip_bytes": 536870912,
+  "max_zip_members": 50,
+  "max_demo_bytes": 2147483648,
+  "output": "data/full_demo_pilot",
+  "parsed_output": "data/interim/full_demo_pilot"
+}

@@ -1,0 +1,39 @@
+{
+  "inference_input": "video frames + known FOV; no DEM or initial yaw/pitch",
+  "angular_units": "degrees; velocities degrees/s, accelerations degrees/s^2, jerk degrees/s^3",
+  "candidate_features": [
+    "speed_peak_100ms",
+    "acceleration_peak_100ms",
+    "jerk_rms_100ms",
+    "rotation_path",
+    "rotation_speed_mean",
+    "rotation_speed_peak",
+    "rotation_speed_peak_100ms",
+    "direction_turn_p95",
+    "direction_turn_p95_100ms",
+    "yaw_path",
+    "pitch_path",
+    "angular_path",
+    "speed_mean",
+    "speed_p95",
+    "speed_peak",
+    "acceleration_rms",
+    "acceleration_peak",
+    "jerk_rms",
+    "peak_time",
+    "stop_fraction"
+  ],
+  "quality_features": [
+    "valid_fraction",
+    "confidence_mean"
+  ],
+  "grouping_fields": [
+    "match_sha256",
+    "player_steamid",
+    "id",
+    "second"
+  ],
+  "evaluation_only": "All *_reference columns, gt_* frame columns, linear_speed and shooting are DEM-derived and must not enter a video-only model.",
+  "aim_labels": "not available; fast motion is not an aimbot label",
+  "future_split": "Group by match and preferably also by player before preprocessing/training; all FPS/resolution variants of one match must stay together."
+}

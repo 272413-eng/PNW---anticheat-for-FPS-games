@@ -1,0 +1,17 @@
+# Allow-list: never send terabytes of recordings, games, caches or credentials.
+**
+!docker/
+!docker/headless/
+!docker/headless/Dockerfile
+!docker/headless/Dockerfile.lab
+!docker/headless/preflight.py
+!pnw/
+!pnw/__init__.py
+!pnw/demo_header.py
+!pnw/demo_framing.py
+!pnw/*.py
+!requirements.lock.txt
+!configs/
+!configs/**
+!docker/pipeline/
+!docker/pipeline/Dockerfile

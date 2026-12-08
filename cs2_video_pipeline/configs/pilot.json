@@ -1,0 +1,123 @@
+{
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "fps": 16
+  },
+  "clips": [
+    {
+      "path": "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+      "source": "hf_cs2",
+      "source_record_id": "3691231504_1000003064/round_01/76561198244780440",
+      "source_url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+      "source_revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95",
+      "game": "CS2",
+      "match_id": "3691231504_1000003064",
+      "player_id": "76561198244780440",
+      "player_identity_scope": "steamid_global_sha256_v1",
+      "session_id": "3691231504_1000003064",
+      "perspective": "player_pov_source_claim",
+      "license_ref": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive#license",
+      "usage_status": "research_local_review_valve_terms_before_redistribution",
+      "tick_origin": null,
+      "tick_rate": null,
+      "alignment_status": "rejected_source_tick_mapping_visual_mismatch",
+      "start_seconds": 0,
+      "end_seconds": 8,
+      "source_sidecars": [
+        "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/state.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/kill_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/damage_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/bomb_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/round_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/metadata.json"
+      ],
+      "training_eligibility": "excluded_pending_sync_and_spectator_hud_review"
+    },
+    {
+      "path": "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+      "source": "hf_cs2",
+      "source_record_id": "3691231504_1000003064/round_01/76561198244780440",
+      "source_url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+      "source_revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95",
+      "game": "CS2",
+      "match_id": "3691231504_1000003064",
+      "player_id": "76561198244780440",
+      "player_identity_scope": "steamid_global_sha256_v1",
+      "session_id": "3691231504_1000003064",
+      "perspective": "player_pov_source_claim",
+      "license_ref": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive#license",
+      "usage_status": "research_local_review_valve_terms_before_redistribution",
+      "tick_origin": null,
+      "tick_rate": null,
+      "alignment_status": "rejected_source_tick_mapping_visual_mismatch",
+      "start_seconds": 30,
+      "end_seconds": 38,
+      "source_sidecars": [
+        "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/state.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/kill_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/damage_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/bomb_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/round_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/metadata.json"
+      ],
+      "training_eligibility": "excluded_pending_sync_and_spectator_hud_review"
+    },
+    {
+      "path": "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+      "source": "hf_cs2",
+      "source_record_id": "3691231504_1000003064/round_01/76561198244780440",
+      "source_url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+      "source_revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95",
+      "game": "CS2",
+      "match_id": "3691231504_1000003064",
+      "player_id": "76561198244780440",
+      "player_identity_scope": "steamid_global_sha256_v1",
+      "session_id": "3691231504_1000003064",
+      "perspective": "player_pov_source_claim",
+      "license_ref": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive#license",
+      "usage_status": "research_local_review_valve_terms_before_redistribution",
+      "tick_origin": null,
+      "tick_rate": null,
+      "alignment_status": "rejected_source_tick_mapping_visual_mismatch",
+      "start_seconds": 54,
+      "end_seconds": 62,
+      "source_sidecars": [
+        "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/state.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/kill_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/damage_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/bomb_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/structured/round_events.parquet",
+        "data/raw/hf_cs2/complete/3691231504_1000003064/metadata.json"
+      ],
+      "training_eligibility": "excluded_pending_sync_and_spectator_hud_review"
+    },
+    {
+      "path": "data/raw/xego_cs/video/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/76561198131414911/round_1.mp4",
+      "source": "xego_cs",
+      "source_record_id": "1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/76561198131414911/round_1",
+      "source_url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/video/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/76561198131414911/round_1.mp4",
+      "source_revision": "b08112faec1c51d0d94a98184932eea8ce7d5916",
+      "game": "CS2",
+      "game_build": "14094",
+      "match_id": "1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1",
+      "session_id": "1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1",
+      "player_id": "76561198131414911",
+      "player_identity_scope": "steamid_global_sha256_v1",
+      "map": "de_mirage",
+      "perspective": "player_pov_with_spectator_hud",
+      "license_ref": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS#license",
+      "usage_status": "research_local_review_faceit_and_valve_terms_before_redistribution",
+      "start_seconds": 0,
+      "end_seconds": 8,
+      "cut_mode": "source_pts",
+      "alignment_status": "source_measured_offset_imported_unverified",
+      "source_sidecars": [
+        "data/raw/xego_cs/state_action/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/76561198131414911.parquet",
+        "data/raw/xego_cs/align/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/offsets.json",
+        "data/raw/xego_cs/metadata/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1.json"
+      ],
+      "training_eligibility": "excluded_pending_alignment_and_spectator_hud_review"
+    }
+  ]
+}

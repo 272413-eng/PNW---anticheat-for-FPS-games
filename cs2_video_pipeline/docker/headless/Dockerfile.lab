@@ -1,0 +1,6 @@
+ARG LAB_BASE=ghcr.io/selkies-project/selkies-glx-desktop:26.04@sha256:6537eb713cc0df41829e07928cb3012b14565b3a79e5d55b74a99b6d9952fac6
+FROM ${LAB_BASE}
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 ffmpeg mesa-utils vulkan-tools && rm -rf /var/lib/apt/lists/*
+# Preserve the upstream Xorg/s6 entrypoint. CS2 and the renderer are not started.

@@ -1,0 +1,5 @@
+# Optional browser access through an SSH tunnel for initial Steam login/debugging.
+services:
+  lab:
+    ports:
+      - "127.0.0.1:8080:8080"

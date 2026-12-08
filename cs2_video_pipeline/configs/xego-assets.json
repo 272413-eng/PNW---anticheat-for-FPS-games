@@ -1,0 +1,36 @@
+[
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/video/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/76561198131414911/round_1.mp4",
+    "path": "data/raw/xego_cs/video/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/76561198131414911/round_1.mp4",
+    "size": 3834260,
+    "sha256": "dd9139e2c9316a63818b49efd2ec646dfec658c974b126027f67f7613ea459e1",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916"
+  },
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/state_action/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/76561198131414911.parquet",
+    "path": "data/raw/xego_cs/state_action/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/76561198131414911.parquet",
+    "size": 28360,
+    "sha256": "39f31864d1cf37ae5c7d3237fb554f7af383ab431d8b9a363b8e0949ef502e1d",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916"
+  },
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/align/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/offsets.json",
+    "path": "data/raw/xego_cs/align/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/offsets.json",
+    "size": 4822,
+    "sha256": "538897cde5c25644eb9d1ce67a531e331280fef018fc416daced44848afb19b2",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916",
+    "checksum_origin": "observed_on_first_acquisition_not_independent_publisher_checksum"
+  },
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/metadata/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1.json",
+    "path": "data/raw/xego_cs/metadata/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1.json",
+    "size": 215821,
+    "sha256": "68693632762d9370d1f4422d224f438d1c56eb21ae40e0bf093a89c5d31ee419",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916",
+    "checksum_origin": "observed_on_first_acquisition_not_independent_publisher_checksum"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PNW metadata-only XGuardian annotation v0.1.0",
+  "type": "object",
+  "required": ["record_type", "schema_version", "annotation_id", "source", "source_revision", "source_member", "raw_path", "raw_sha256", "match_id", "source_player_ref", "source_label", "label", "label_scope", "cheat_types", "evidence_type", "evidence_ref", "verification_status", "original_annotation", "video_path", "clip_id", "video_join_status"],
+  "properties": {
+    "record_type": {"const": "player_match_annotation"},
+    "schema_version": {"const": "0.1.0"},
+    "annotation_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "raw_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "source_label": {"enum": ["0", "1"]},
+    "label": {"enum": ["cheating", "uncertain"]},
+    "label_scope": {"const": "player_match"},
+    "evidence_type": {"const": "source_annotation"},
+    "verification_status": {"const": "imported_unverified"},
+    "video_path": {"type": "null"},
+    "clip_id": {"type": "null"},
+    "source_player_ref": {"type": "string", "minLength": 1},
+    "original_annotation": {"type": "object", "required": ["steamid", "match_id", "isCheater"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"source_label": {"const": "1"}}}, "then": {"properties": {"label": {"const": "cheating"}, "cheat_types": {"const": ["unknown"]}}}},
+    {"if": {"properties": {"source_label": {"const": "0"}}}, "then": {"properties": {"label": {"const": "uncertain"}, "cheat_types": {"const": []}}}}
+  ]
+}

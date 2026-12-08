@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "root": "XGuardian-Pilot",
+  "acquisition_config": "configs/xguardian-pilot-acquire.json",
+  "render_config": "configs/render-pipeline.json",
+  "annotation_inputs": [
+    "data\\raw\\xguardian-profile\\home2\\data1\\J.Zhang\\XGuardian\\XGuardian\\Experiments\\5.4.1_Different_Elimination_Window_Sizes\\diff_window_comp\\results\\128_64\\test.csv",
+    "data\\raw\\xguardian-profile\\home2\\data1\\J.Zhang\\XGuardian\\XGuardian\\Experiments\\5.4.1_Different_Elimination_Window_Sizes\\diff_window_comp\\results\\128_64\\train.csv",
+    "data\\raw\\xguardian-profile\\home2\\data1\\J.Zhang\\XGuardian\\XGuardian\\Experiments\\5.4.1_Different_Elimination_Window_Sizes\\diff_window_comp\\results\\128_64\\val.csv"
+  ],
+  "maximum_demo_bytes": 10000000000,
+  "minimum_demo_bytes": 9800000000,
+  "positive_reserve_bytes": 1000000000,
+  "total_storage_guard_bytes": 300000000000,
+  "render_headroom_bytes": 10000000000
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PNW complete DEM pilot v0.1.0",
+  "type": "object",
+  "required": ["schema_version", "record_type", "source", "source_revision", "source_url", "tar_member", "zip_path", "zip_bytes", "zip_sha256", "demo_member", "demo_path", "demo_bytes", "demo_sha256", "demo_crc32", "zip_crc_verified", "extraction_scope", "label", "recording_complete", "parse_success", "validation_report", "validation_report_sha256", "playback_seconds", "rendered"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "record_type": {"const": "full_demo"},
+    "demo_bytes": {"type": "integer", "exclusiveMinimum": 0},
+    "zip_bytes": {"type": "integer", "exclusiveMinimum": 0},
+    "demo_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "zip_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "validation_report_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "extraction_scope": {"const": "entire_original_demo_member_no_clipping"},
+    "zip_crc_verified": {"const": true},
+    "recording_complete": {"const": true},
+    "parse_success": {"const": true},
+    "label": {"const": "unlabeled"},
+    "playback_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "rendered": {"const": false}
+  }
+}

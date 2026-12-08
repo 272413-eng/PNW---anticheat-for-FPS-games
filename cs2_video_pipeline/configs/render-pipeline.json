@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "output_root": "data/rendered",
+  "archive_root": "data/cs2-archive",
+  "versions": "configs/cs2-historical-versions.json",
+  "profiles": "configs/render-profiles.json",
+  "hlae_root": "vendor/hlae-2.153.1",
+  "depot_downloader": "vendor/DepotDownloader/DepotDownloader.exe",
+  "output_fps": 30,
+  "native_fps": 32,
+  "expected_players": 10,
+  "minimum_free_gib": 50,
+  "download_reserve_gib": 90,
+  "max_attempts": 30,
+  "max_stalled_attempts": 3
+}

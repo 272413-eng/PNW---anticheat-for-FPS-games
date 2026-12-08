@@ -1,0 +1,131 @@
+{
+  "parts": [
+    {
+      "part": 1,
+      "record_id": 17838584,
+      "name": "XGuardian_raw.tar.zst.part.001",
+      "size": 48318382080,
+      "checksum": "md5:5bc4e87869bf7cc737d72f3e55cf592b",
+      "url": "https://zenodo.org/api/records/17838584/files/XGuardian_raw.tar.zst.part.001/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.001"
+    },
+    {
+      "part": 2,
+      "record_id": 17838763,
+      "name": "XGuardian_raw.tar.zst.part.002",
+      "size": 48318382080,
+      "checksum": "md5:c490a13aa2ed304fd3e85390abcd059b",
+      "url": "https://zenodo.org/api/records/17838763/files/XGuardian_raw.tar.zst.part.002/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.002"
+    },
+    {
+      "part": 3,
+      "record_id": 17838827,
+      "name": "XGuardian_raw.tar.zst.part.003",
+      "size": 48318382080,
+      "checksum": "md5:ec97f352d5b6931dc5c4990aa6c71930",
+      "url": "https://zenodo.org/api/records/17838827/files/XGuardian_raw.tar.zst.part.003/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.003"
+    },
+    {
+      "part": 4,
+      "record_id": 17838865,
+      "name": "XGuardian_raw.tar.zst.part.004",
+      "size": 48318382080,
+      "checksum": "md5:23f1c3294d62aee144e3c8a784e2ec2f",
+      "url": "https://zenodo.org/api/records/17838865/files/XGuardian_raw.tar.zst.part.004/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.004"
+    },
+    {
+      "part": 5,
+      "record_id": 17839153,
+      "name": "XGuardian_raw.tar.zst.part.005",
+      "size": 48318382080,
+      "checksum": "md5:cb4bc2ac5939e2bfd1686c814a1f928a",
+      "url": "https://zenodo.org/api/records/17839153/files/XGuardian_raw.tar.zst.part.005/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.005"
+    },
+    {
+      "part": 6,
+      "record_id": 17844922,
+      "name": "XGuardian_raw.tar.zst.part.006",
+      "size": 48318382080,
+      "checksum": "md5:7d39519ad406badb02d7b4b204561bf1",
+      "url": "https://zenodo.org/api/records/17844922/files/XGuardian_raw.tar.zst.part.006/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.006"
+    },
+    {
+      "part": 7,
+      "record_id": 17844928,
+      "name": "XGuardian_raw.tar.zst.part.007",
+      "size": 48318382080,
+      "checksum": "md5:69755fb5fafb5c74f9f5e9a86d019df5",
+      "url": "https://zenodo.org/api/records/17844928/files/XGuardian_raw.tar.zst.part.007/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.007"
+    },
+    {
+      "part": 8,
+      "record_id": 17844938,
+      "name": "XGuardian_raw.tar.zst.part.008",
+      "size": 48318382080,
+      "checksum": "md5:ee01e40606d47c9c082c8c27bbc7a883",
+      "url": "https://zenodo.org/api/records/17844938/files/XGuardian_raw.tar.zst.part.008/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.008"
+    },
+    {
+      "part": 9,
+      "record_id": 17844942,
+      "name": "XGuardian_raw.tar.zst.part.009",
+      "size": 48318382080,
+      "checksum": "md5:4463ab1155e7bd2558cf54f72547fb7b",
+      "url": "https://zenodo.org/api/records/17844942/files/XGuardian_raw.tar.zst.part.009/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.009"
+    },
+    {
+      "part": 10,
+      "record_id": 17844950,
+      "name": "XGuardian_raw.tar.zst.part.010",
+      "size": 48318382080,
+      "checksum": "md5:eca69d3c93f4c6c2576ecb6ae412e97f",
+      "url": "https://zenodo.org/api/records/17844950/files/XGuardian_raw.tar.zst.part.010/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.010"
+    },
+    {
+      "part": 11,
+      "record_id": 17844964,
+      "name": "XGuardian_raw.tar.zst.part.011",
+      "size": 48318382080,
+      "checksum": "md5:1d5c6032fc415b464db3862a79ee5821",
+      "url": "https://zenodo.org/api/records/17844964/files/XGuardian_raw.tar.zst.part.011/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.011"
+    },
+    {
+      "part": 12,
+      "record_id": 17844969,
+      "name": "XGuardian_raw.tar.zst.part.012",
+      "size": 48318382080,
+      "checksum": "md5:98004c60ee3ceb367a60aa33ec29e2d6",
+      "url": "https://zenodo.org/api/records/17844969/files/XGuardian_raw.tar.zst.part.012/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.012"
+    },
+    {
+      "part": 13,
+      "record_id": 17844977,
+      "name": "XGuardian_raw.tar.zst.part.013",
+      "size": 5079338982,
+      "checksum": "md5:4f70be1bf24281f307b39d71d1240dd5",
+      "url": "https://zenodo.org/api/records/17844977/files/XGuardian_raw.tar.zst.part.013/content",
+      "path": "XGuardian-300GB/archives/XGuardian_raw.tar.zst.part.013"
+    }
+  ],
+  "max_zstd_window_bytes": 1073741824,
+  "max_nested_zip_bytes": 17179869184,
+  "max_demo_bytes": 17179869184,
+  "max_zip_entries": 100000,
+  "root": "XGuardian-300GB",
+  "disk_limit_bytes": 300000000000,
+  "control_headroom_bytes": 67108864,
+  "reserve_bytes": 20000000000,
+  "download_chunk_bytes": 8388608,
+  "existing_range_cache": "data/cache/ranges"
+}

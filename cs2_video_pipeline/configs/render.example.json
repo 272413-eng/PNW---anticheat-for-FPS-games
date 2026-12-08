@@ -1,0 +1,29 @@
+{
+  "cs2_exe": "C:/Program Files (x86)/Steam/steamapps/common/Counter-Strike Global Offensive/game/bin/win64/cs2.exe",
+  "renderer_settings": {
+    "xray": false,
+    "perspective": "player_pov",
+    "game_build": null,
+    "map_version": null
+  },
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/Render-Clip.ps1",
+    "-InputPath",
+    "data/raw/demoparser/test_demo.dem",
+    "-StartTick",
+    "1200",
+    "-EndTick",
+    "1840",
+    "-Width",
+    "1280",
+    "-Height",
+    "720",
+    "-Fps",
+    "30",
+    "-PlayerSteamId",
+    "UZUPELNIJ_STEAMID64_Z_DEMA"
+  ]
+}

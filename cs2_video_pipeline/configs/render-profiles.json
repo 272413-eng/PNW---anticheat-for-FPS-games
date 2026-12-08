@@ -1,0 +1,14 @@
+{
+  "13983": {
+    "adapter": "dec2023_spectator_bridge",
+    "client_sha256": "0422adbf3f12b95bc8ccc020d0054dcfa73e3f2a085d1a6b80909998e455076c",
+    "tick_rate": 64,
+    "loading_reference": "configs/render-assets/loading-13983.png",
+    "loading_references": {
+      "de_dust2": "configs/render-assets/loading-13983.png"
+    },
+    "loading_reference_kind": "top_right_logo_crop",
+    "verified": true,
+    "evidence": "Full XGuardian Dust2 demo, 10 player MP4s at 1280x720/30 FPS; native HLAE crossed-tick scheduler and full decode checks. Other maps require their own playback test."
+  }
+}

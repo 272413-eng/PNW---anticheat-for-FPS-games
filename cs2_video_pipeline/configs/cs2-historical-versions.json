@@ -1,0 +1,71 @@
+[
+  {
+    "demo_patch_version": "13976",
+    "game_patch": "1.39.7.6",
+    "client_version": "2000206",
+    "game_version_date": "Dec 04 2023",
+    "steam_build_id": "12873276",
+    "reference_url": "https://github.com/SteamTracking/GameTracking-CS2/blob/affac44f1f3afb4d80564e8247d94f57e2f47f31/game/csgo/steam.inf",
+    "demos": [
+      "data/full_demo_pilot/demos/g161-20231206190516041939363_de_dust2/g161-20231206190516041939363_de_dust2.dem"
+    ],
+    "steam_app_id": 730,
+    "main_depot_id": 2347770,
+    "windows_depot_id": 2347771,
+    "main_manifest_id": null,
+    "windows_manifest_id": null,
+    "historical_download_tested": false,
+    "playback_compatibility_verified": false
+  },
+  {
+    "demo_patch_version": "13978",
+    "game_patch": "1.39.7.8",
+    "client_version": "2000209",
+    "game_version_date": "Dec 06 2023",
+    "steam_build_id": "12895370",
+    "reference_url": "https://github.com/SteamTracking/GameTracking-CS2/blob/91f468eb0a32fafd2ab85e25aa0bbdc9321a39b7/game/csgo/steam.inf",
+    "demos": [
+      "data/full_demo_pilot/demos/g151-n-20231208034754362538554_de_mirage/g151-n-20231208034754362538554_de_mirage.dem"
+    ],
+    "steam_app_id": 730,
+    "main_depot_id": 2347770,
+    "windows_depot_id": 2347771,
+    "main_manifest_id": null,
+    "windows_manifest_id": null,
+    "historical_download_tested": false,
+    "playback_compatibility_verified": false
+  },
+  {
+    "demo_patch_version": "13983",
+    "game_patch": "1.39.8.3",
+    "client_version": "2000227",
+    "game_version_date": "Dec 21 2023",
+    "steam_build_id": "13024819",
+    "reference_url": "https://github.com/SteamTracking/GameTracking-CS2/blob/2f4c78437c970425f27a9c20704c5c9313be5770/game/csgo/steam.inf",
+    "demos": [
+      "data/full_demo_pilot/demos/g161-n-20240103233204733122351_de_dust2/g161-n-20240103233204733122351_de_dust2.dem",
+      "data/full_demo_pilot/demos/g161-n-20240101180327154099502_de_inferno/g161-n-20240101180327154099502_de_inferno.dem"
+    ],
+    "steam_app_id": 730,
+    "main_depot_id": 2347770,
+    "windows_depot_id": 2347771,
+    "main_manifest_id": "5428448140601367231",
+    "windows_manifest_id": "7753965633440568911",
+    "historical_download_tested": true,
+    "playback_compatibility_verified": true,
+    "windows_manifest_source": "https://steamdb.info/depot/2347771/manifests/",
+    "windows_manifest_seen_utc": "2023-12-21 23:25:24",
+    "windows_manifest_evidence": "Read from signed-in SteamDB page in Opera on 2026-11-02; both historical depots were subsequently downloaded and playback/export verified.",
+    "main_manifest_source": "https://steamdb.info/depot/2347770/manifests/",
+    "main_manifest_seen_utc": "2023-12-21 23:25:24",
+    "authenticated_manifest_access_verified": true,
+    "historical_download_completed": true,
+    "native_mp4_export_verified": true,
+    "verified_scope": "Full Dust2 demo exported to ten player MP4s at 30 FPS; all final files fully decoded. Generalized pipeline additionally tested on ten short POVs. Other maps/demos remain untested.",
+    "hlae_version": "2.153.1",
+    "csdm_plugin_version": "3.1.0 (initial probe only; disabled for the full render)",
+    "csdm_plugin_enabled": false,
+    "native_scheduler": "HLAE mirv_cmd on the render thread",
+    "verified_maps": ["de_dust2"]
+  }
+]

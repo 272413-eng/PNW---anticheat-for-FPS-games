@@ -1,0 +1,102 @@
+[
+  {
+    "source": "hf_cs2",
+    "url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/round_01/76561198244780440/state.parquet",
+    "path": "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/state.parquet",
+    "size": 113978,
+    "sha256": "439a7d8d19add0e06d55c11e42dc24274dd8ea5d082817d13d0163ada0281acd",
+    "revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95"
+  },
+  {
+    "source": "hf_cs2",
+    "url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+    "path": "data/raw/hf_cs2/complete/3691231504_1000003064/round_01/76561198244780440/video.mp4",
+    "size": 58373802,
+    "sha256": "784bef6fab343adaf734e819cb038ed15b13be78cb26124b2e6e5ab87cc01005",
+    "revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95"
+  },
+  {
+    "source": "hf_cs2",
+    "url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/structured/bomb_events.parquet",
+    "path": "data/raw/hf_cs2/complete/3691231504_1000003064/structured/bomb_events.parquet",
+    "size": 3535,
+    "sha256": "37c984a1dad6574987b631a006171f1dabdfcfad2ba17d2a2ccd20d84356e949",
+    "revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95"
+  },
+  {
+    "source": "hf_cs2",
+    "url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/structured/damage_events.parquet",
+    "path": "data/raw/hf_cs2/complete/3691231504_1000003064/structured/damage_events.parquet",
+    "size": 13188,
+    "sha256": "7e5856fc2347c78be1127965939288312724e780ec86917ff862826afd4d2195",
+    "revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95"
+  },
+  {
+    "source": "hf_cs2",
+    "url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/structured/kill_events.parquet",
+    "path": "data/raw/hf_cs2/complete/3691231504_1000003064/structured/kill_events.parquet",
+    "size": 20322,
+    "sha256": "814b375383035fc869540c8e2bc741db58c12857a4c6dd55c53c1399061101e8",
+    "revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95"
+  },
+  {
+    "source": "hf_cs2",
+    "url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/structured/round_events.parquet",
+    "path": "data/raw/hf_cs2/complete/3691231504_1000003064/structured/round_events.parquet",
+    "size": 3455,
+    "sha256": "db9750d111a8abe76612b663783c71ad761ed392ad9dbb95156413529190a242",
+    "revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95"
+  },
+  {
+    "source": "hf_cs2",
+    "url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive/resolve/6ddafb9b2dab2b53bf1f3712aab277b07c85fc95/complete/3691231504_1000003064/metadata.json",
+    "path": "data/raw/hf_cs2/complete/3691231504_1000003064/metadata.json",
+    "size": 6006,
+    "sha256": "e53368144a46947586e40c3ab79864dd96b08d020fea51f942c8d818491e5354",
+    "revision": "6ddafb9b2dab2b53bf1f3712aab277b07c85fc95",
+    "checksum_origin": "observed_on_first_acquisition_not_independent_publisher_checksum"
+  },
+  {
+    "source": "demoparser_fixture",
+    "url": "https://raw.githubusercontent.com/LaihoE/demoparser/314a253ed51488093b5f28f648694e42b561079f/src/parser/test_demo.dem",
+    "path": "data/raw/demoparser/test_demo.dem",
+    "size": 60601900,
+    "sha256": "84a1a4191302bdd2a3bbb5a727842093744b1fb1a228aeec630369e44b622cb2",
+    "revision": "314a253ed51488093b5f28f648694e42b561079f",
+    "checksum_origin": "observed_on_first_acquisition_not_independent_publisher_checksum"
+  },
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/video/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/76561198131414911/round_1.mp4",
+    "path": "data/raw/xego_cs/video/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/76561198131414911/round_1.mp4",
+    "size": 3834260,
+    "sha256": "dd9139e2c9316a63818b49efd2ec646dfec658c974b126027f67f7613ea459e1",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916"
+  },
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/state_action/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/76561198131414911.parquet",
+    "path": "data/raw/xego_cs/state_action/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/76561198131414911.parquet",
+    "size": 28360,
+    "sha256": "39f31864d1cf37ae5c7d3237fb554f7af383ab431d8b9a363b8e0949ef502e1d",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916"
+  },
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/align/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/offsets.json",
+    "path": "data/raw/xego_cs/align/match=1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1/round=1/offsets.json",
+    "size": 4822,
+    "sha256": "538897cde5c25644eb9d1ce67a531e331280fef018fc416daced44848afb19b2",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916",
+    "checksum_origin": "observed_on_first_acquisition_not_independent_publisher_checksum"
+  },
+  {
+    "source": "xego_cs",
+    "url": "https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/b08112faec1c51d0d94a98184932eea8ce7d5916/metadata/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1.json",
+    "path": "data/raw/xego_cs/metadata/1-0076bc6b-4ce9-45fa-8e0b-35fd140ddd60-1-1.json",
+    "size": 215821,
+    "sha256": "68693632762d9370d1f4422d224f438d1c56eb21ae40e0bf093a89c5d31ee419",
+    "revision": "b08112faec1c51d0d94a98184932eea8ce7d5916",
+    "checksum_origin": "observed_on_first_acquisition_not_independent_publisher_checksum"
+  }
+]

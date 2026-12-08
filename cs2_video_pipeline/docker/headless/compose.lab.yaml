@@ -1,0 +1,32 @@
+# Experimental GPU display environment. Does not start CS2 or the PNW renderer.
+name: pnw-headless-lab
+services:
+  lab:
+    build:
+      context: ../..
+      dockerfile: docker/headless/Dockerfile.lab
+      args:
+        LAB_BASE: ${PNW_LAB_BASE:-ghcr.io/selkies-project/selkies-glx-desktop:26.04@sha256:6537eb713cc0df41829e07928cb3012b14565b3a79e5d55b74a99b6d9952fac6}
+    image: pnw-headless-lab:local
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics,video,display,compat32
+      PASSWD: ${PNW_LAB_PASSWORD:?Set PNW_LAB_PASSWORD for the container user; this is not a Steam password}
+      DISPLAY: ":20"
+      TZ: Europe/Warsaw
+      PYTHONPATH: /opt/pnw
+      PYTHONDONTWRITEBYTECODE: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${PNW_GPU_DEVICE:-0}"]
+              capabilities: [gpu]
+    volumes:
+      - ./state/home:/home/ubuntu
+      - ./state/work:/workspace
+      - ./preflight.py:/opt/pnw/preflight.py:ro
+      - ../../pnw:/opt/pnw/pnw:ro
+    shm_size: 2gb
+    restart: "no"
+    # No published ports. Startup and diagnostics are controlled over SSH.

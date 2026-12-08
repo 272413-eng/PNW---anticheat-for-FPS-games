@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PNW video contract v0.2.0",
+  "type": "object",
+  "required": [
+    "source",
+    "source_record_id",
+    "source_url",
+    "source_revision",
+    "game",
+    "game_build",
+    "match_id",
+    "player_identity_scope",
+    "session_id",
+    "map",
+    "perspective",
+    "license_ref",
+    "usage_status",
+    "schema_version",
+    "clip_id",
+    "retrieved_at",
+    "raw_path",
+    "raw_sha256",
+    "video_sha256",
+    "video_path",
+    "player_id_pseudo",
+    "start_seconds",
+    "end_seconds",
+    "start_tick",
+    "end_tick",
+    "tick_rate",
+    "native_fps",
+    "output_fps",
+    "width",
+    "height",
+    "duration_seconds",
+    "processing_version",
+    "transformations",
+    "events",
+    "alignment_status",
+    "source_sidecars",
+    "training_eligibility",
+    "renderer_settings",
+    "label",
+    "cheat_types",
+    "label_scope",
+    "evidence_type",
+    "evidence_ref",
+    "verification_status",
+    "original_annotation",
+    "annotated_at",
+    "annotation_version",
+    "group_id",
+    "split"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "source_record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "game": {
+      "type": "string"
+    },
+    "game_build": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "match_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "player_identity_scope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "map": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "perspective": {
+      "type": "string"
+    },
+    "license_ref": {
+      "type": "string"
+    },
+    "usage_status": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "clip_id": {
+      "type": "string"
+    },
+    "retrieved_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raw_path": {
+      "type": "string"
+    },
+    "raw_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "video_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "video_path": {
+      "type": "string"
+    },
+    "player_id_pseudo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "end_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "start_tick": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "end_tick": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "tick_rate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "native_fps": {
+      "type": "number",
+      "minimum": 0
+    },
+    "output_fps": {
+      "type": "number",
+      "minimum": 0
+    },
+    "width": {
+      "type": "number",
+      "minimum": 0
+    },
+    "height": {
+      "type": "number",
+      "minimum": 0
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "processing_version": {
+      "type": "string"
+    },
+    "transformations": {
+      "type": "array"
+    },
+    "events": {
+      "type": "array"
+    },
+    "alignment_status": {
+      "type": "string"
+    },
+    "source_sidecars": {
+      "type": "array"
+    },
+    "training_eligibility": {
+      "type": "string"
+    },
+    "renderer_settings": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "label": {
+      "enum": [
+        "cheating",
+        "legit",
+        "uncertain",
+        "unlabeled"
+      ]
+    },
+    "cheat_types": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "aim_assist",
+          "wallhack_esp",
+          "triggerbot",
+          "other",
+          "unknown"
+        ]
+      }
+    },
+    "label_scope": {
+      "enum": [
+        null,
+        "account",
+        "player_match",
+        "interval",
+        "clip"
+      ]
+    },
+    "evidence_type": {
+      "enum": [
+        "none",
+        "source_annotation",
+        "manual_review",
+        "controlled_session",
+        "platform_ban"
+      ]
+    },
+    "evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "not_applicable",
+        "imported_unverified",
+        "verified",
+        "disputed"
+      ]
+    },
+    "original_annotation": {
+      "type": "object"
+    },
+    "annotated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "annotation_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "group_id": {
+      "type": "string"
+    },
+    "split": {
+      "const": "pilot"
+    },
+    "duplicate_provenance": {
+      "type": "array"
+    },
+    "source_timing": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "label": {
+            "const": "unlabeled"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cheat_types": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

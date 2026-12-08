@@ -1,0 +1,21 @@
+name: pnw-gpu-check
+services:
+  probe:
+    build:
+      context: ../..
+      dockerfile: docker/headless/Dockerfile
+    image: pnw-gpu-check:local
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics,video,display,compat32
+      PYTHONDONTWRITEBYTECODE: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${PNW_GPU_DEVICE:-0}"]
+              capabilities: [gpu]
+    volumes:
+      - ./reports:/reports
+    shm_size: 1gb
+    restart: "no"
