@@ -6,9 +6,9 @@ Czy z samego obrazu da się odzyskać ruch celownika wystarczająco dokładnie, 
 |---|---|
 | Zamienić fragment DEM na MP4, wybrać gracza, rozdzielczość i FPS | [Nagranie przez CS Demo Manager](cs2_video_pipeline/README.md#nagranie-fragmentu-dem-do-mp4) |
 | Przygotować dziesięć perspektyw graczy z historycznego dema | [Plan dziesięciu POV](cs2_video_pipeline/README.md#dziesięć-perspektyw-z-jednego-meczu) |
-| Wyciągnąć cechy ruchu z własnego MP4 | [Ekstrakcja z filmu](cs2_video_pipeline/README.md#cechy-ruchu-z-własnego-mp4) |
+| Wyciągnąć cechy ruchu z własnego MP4 | [Ekstrakcja z filmu](optical_flow/README.md#cechy-ruchu-z-własnego-mp4) |
 | Odtworzyć model XGuardian lub eksperyment ze zmianą FPS | [Kod, dane i komendy](xguardian_repro/README.md) |
-| Przeczytać wyniki | [Detekcja na trajektoriach](xguardian_repro/PODSUMOWANIE.md) · [Odzyskiwanie ruchu z obrazu](cs2_video_pipeline/PODSUMOWANIE.md) |
+| Przeczytać wyniki | [Detekcja na trajektoriach](xguardian_repro/PODSUMOWANIE.md) · [Odzyskiwanie ruchu z obrazu](optical_flow/PODSUMOWANIE.md) |
 
 ## Jak łączą się oba eksperymenty
 
@@ -17,7 +17,8 @@ DEM przechowuje stan rozgrywki. Parser odczytuje z niego m.in. zdarzenia oraz k�
 | Moduł | Wejście → wynik | Co zmierzono |
 |---|---|---|
 | [xguardian_repro](xguardian_repro/) | Trajektorie z logów → ocena gracza w meczu | Przy próbkowaniu 30 Hz model trenowany na 30 Hz osiągnął AUC 0,808. Model trenowany na 64 Hz i oceniany na 30 Hz osiągnął 0,773. [Warunki porównania](xguardian_repro/PODSUMOWANIE.md) |
-| [cs2_video_pipeline](cs2_video_pipeline/) | DEM → MP4 z perspektywy gracza → cechy ruchu kamery | Na pięciu klipach Lucas–Kanade przy 640×360 i 60 FPS osiągnął korelację 0,94 z DEM dla szczytowej prędkości w skali 100 ms. Dla zmiany kierunku było to 0,51. [Wyniki i liczebności](cs2_video_pipeline/PODSUMOWANIE.md) |
+| [cs2_video_pipeline](cs2_video_pipeline/) | DEM → MP4 z perspektywy gracza | Pilotaż objął cztery profile nagrania (720p i 1080p przy 30 i 60 FPS) oraz kontrolę poprawności gotowych filmów. [Pomiary i zakres](cs2_video_pipeline/PODSUMOWANIE.md) |
+| [optical_flow](optical_flow/) | MP4 → cechy ruchu kamery, porównanie z kątami z DEM | Na pięciu klipach Lucas–Kanade przy 640×360 i 60 FPS osiągnął korelację 0,94 z DEM dla szczytowej prędkości w skali 100 ms. Dla zmiany kierunku było to 0,51. [Wyniki i liczebności](optical_flow/PODSUMOWANIE.md) |
 
 Pierwszy eksperyment zakłada dostęp do trajektorii z gry. Drugi mierzy jakość jej przybliżenia z wideo. Skuteczność detektora uruchomionego na cechach pochodzących wyłącznie z MP4 pozostaje otwartym pytaniem.
 
@@ -39,7 +40,7 @@ Dla gotowego DEM, klienta CS2 zgodnego z wersją meczu i zainstalowanego polecen
 .\scripts\Render-Clip.ps1 -InputPath C:\dema\mecz.dem -StartTick 1200 -EndTick 1840 -Width 1920 -Height 1080 -Fps 60
 ```
 
-Opcja `-Plan` pokazuje argumenty nagrania przed startem. Instrukcja modułu opisuje wybór POV, instalację CS:DM, położenie wyniku, przygotowanie pełnego meczu, analizę MP4 i diagnostykę. [Uruchomienie pipeline’u wideo](cs2_video_pipeline/README.md)
+Opcja `-Plan` pokazuje argumenty nagrania przed startem. Instrukcja modułu opisuje wybór POV, instalację CS:DM, położenie wyniku, przygotowanie pełnego meczu, kontrolę MP4 i diagnostykę. [Uruchomienie pipeline’u wideo](cs2_video_pipeline/README.md)
 
 ## Reprodukcja XGuardian na danych tickowych
 
@@ -60,6 +61,7 @@ python run_xguardian.py --out runs/local_fps30 --train-fps 30
 | Zakres | Kod i dokumentacja |
 |---|---|
 | Reprodukcja XGuardian w PyTorch, weryfikacja z predykcjami autorów, wpływ FPS, eksperymenty z podziałem okien i tempem eliminacji | [xguardian_repro/PODSUMOWANIE.md](xguardian_repro/PODSUMOWANIE.md) |
-| Szymon Woźniak · pozyskiwanie i kontrola DEM, wersjonowanie CS2, renderowanie i kontrola MP4, rozdysponowanie pracy, pomiary zasobów, walidacja optical flow względem DEM oraz ekstraktor działający na samym wideo | [cs2_video_pipeline/PODSUMOWANIE.md](cs2_video_pipeline/PODSUMOWANIE.md) |
+| Szymon Woźniak · pozyskiwanie i kontrola DEM, wersjonowanie CS2, renderowanie i kontrola MP4, rozdysponowanie pracy, pomiary zasobów | [Podsumowanie prac nad nagraniami](cs2_video_pipeline/PODSUMOWANIE.md) |
+| Szymon Woźniak · badanie optical flow względem DEM i ekstraktor ruchu kamery z MP4 | [Podsumowanie badania](optical_flow/PODSUMOWANIE.md) |
 
 Kod wideo, konfiguracje, schematy, testy i zbiorcze wyniki wchodzą w skład repozytorium. Surowe dema, instalacje gry, klatki robocze i filmy powstają lokalnie. Pochodzenie danych i ograniczenia etykiet opisuje [katalog źródeł](cs2_video_pipeline/docs/sources.md).

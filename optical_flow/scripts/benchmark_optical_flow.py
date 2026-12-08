@@ -11,7 +11,6 @@ import time
 import cv2
 import numpy as np
 import pandas as pd
-from demoparser2 import DemoParser
 from scipy.spatial.transform import Rotation
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +23,7 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
-def selections():
+def selections(input_root):
     specs = [
         ('XGuardian-Pilot/videos', '*ac2f*/manifest.json', 1),
         ('XGuardian-Pilot/videos', '*5221*/manifest.json', 4),
@@ -34,7 +33,9 @@ def selections():
     ]
     result = []
     for i, (folder, pattern, number) in enumerate(specs, 1):
-        manifest = next((ROOT / folder).glob(pattern))
+        manifest = next((input_root / folder).glob(pattern), None)
+        if manifest is None:
+            raise FileNotFoundError(f"Missing study input: {input_root / folder / pattern}")
         m = json.loads(manifest.read_text(encoding='utf-8'))
         p = m['players'][0]
         c = p['chunks'][number]
@@ -155,6 +156,7 @@ def reference(s):
         assert sha(s['demo']) == s['demo_sha256']
         c=s['chunk']
         ticks=list(range(max(0,c['start_tick']-100),c['end_tick']+100))
+        from demoparser2 import DemoParser
         parser=DemoParser(s['demo'])
         df=parser.parse_ticks(['yaw','pitch','X','Y','Z','is_alive','is_scoped','active_weapon_name'],ticks=ticks)
         df=df[df.steamid.astype(str).eq(str(s['steamid']))].sort_values('tick').drop_duplicates('tick')
@@ -351,7 +353,7 @@ def write_report(selected,report,tables):
 <h2>Przebiegi kątów</h2><p>Czarny: DEM. Niebieski: rotation. Pomarańczowy: homography. Pokazano tylko część ocenianą; kąty są przesunięte względem pierwszej pokazanej klatki.</p><img src="comparison.png" alt="Porównanie yaw i pitch dla pięciu filmów">
 <h2>Wybrane źródła i pliki</h2><ul>SOURCES</ul>
 <p><a href="selection.json">Pełny wybór, ścieżki, granice i metadane</a> · <a href="results.json">Wszystkie wyniki, metryki 0,1 s / 1 s i wersje bibliotek</a> · <a href="geometry-check.json">Kontrola geometrii</a> · <a href="diagnostics.jpg">Przykładowe klatki diagnostyczne</a></p>
-<p>Odtworzenie: w C:\\PNW uruchom <code>.venv\\Scripts\\python scripts/benchmark_optical_flow.py</code>. Dodatkowe biblioteki: opencv-python-headless, scipy, matplotlib; dokładne wersje w results.json. Cache ma klucz zależny od wybranego źródła.</p>
+<p>Odtworzenie: z katalogu optical_flow uruchom <code>.venv\\Scripts\\python scripts/benchmark_optical_flow.py --input-root KATALOG_DANYCH</code>. Dodatkowe biblioteki: opencv-python-headless, scipy, matplotlib; dokładne wersje w results.json. Cache ma klucz zależny od wybranego źródła.</p>
 <p>Dokumentacja algorytmu: <a href="https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html">OpenCV — Optical Flow</a>.</p>
 <p><b>Rekomendacja:</b> jeśli dostępne jest DEM, używać go jako źródła yaw/pitch. Optical flow wykorzystać jako pomocniczy sygnał ruchu i narzędzie do kontroli synchronizacji. Dla odtwarzania kątów z samego obrazu potrzebne są co najmniej detekcja cięć, obsługa zoomu i oddzielenie translacji od obrotu, a potem ponowny benchmark.</p></html>'''
     for key,value in [('ROWS',''.join(rows)),('METHODS',''.join(methods)),('MOVEMENT',''.join(movement)),('SOURCES',''.join(sources))]:
@@ -362,9 +364,12 @@ def write_report(selected,report,tables):
 def main():
     sys.stdout.reconfigure(encoding='utf-8',errors='replace')
     cv2.setNumThreads(4);cv2.setRNGSeed(20261201)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input-root', type=Path, default=Path.cwd(), help='Root of the historical DEM and render dataset.')
+    args = parser.parse_args()
     OUT.mkdir(exist_ok=True,parents=True)
     geometry_check()
-    selected=selections()
+    selected=selections(args.input_root.resolve())
     (OUT/'selection.json').write_text(json.dumps(selected,ensure_ascii=False,indent=2),encoding='utf-8')
     results,tables=[],[]
     for s in selected:

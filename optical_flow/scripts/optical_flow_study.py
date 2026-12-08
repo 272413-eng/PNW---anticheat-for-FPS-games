@@ -43,15 +43,15 @@ def log(*args):
     print(time.strftime('%H:%M:%S'),*args,flush=True)
 
 
-def prepare():
+def prepare(input_root):
     from demoparser2 import DemoParser
     OUT.mkdir(exist_ok=True,parents=True)
-    ss=selections()
+    ss=selections(input_root)
     for s in ss:
         if s['id'] in ['V1','V2']:
-            f=OUT/'renders'/s['id']/'manifest.json'
+            f=input_root/'data/optical-flow-benchmark-v2/renders'/s['id']/'manifest.json'
         elif s['id'] in ['V3','V4']:
-            f=next((ROOT/'data/grant-comparison/full/match-live').glob('*'+s['demo_sha256'][:12]+'*720p60/manifest.json'))
+            f=next((input_root/'data/grant-comparison/full/match-live').glob('*'+s['demo_sha256'][:12]+'*720p60/manifest.json'))
         else:
             f=Path(s['manifest'])
         m=json.loads(f.read_text(encoding='utf-8'))
@@ -500,9 +500,16 @@ def evaluate():
                 fs[feature]=stats(d[[feature]].to_numpy(),d[[feature+'_reference']].to_numpy())
                 perclip[feature]={sid:stats(g[[feature]].to_numpy(),g[[feature+'_reference']].to_numpy()) for sid,g in d.groupby('id')}
             fsummary.append(dict(width=key[0],fps=key[1],engine=key[2],method=key[3],features=fs,per_clip=perclip))
+    packages = ['numpy', 'opencv-python-headless', 'demoparser2', 'scipy']
+    for optional in ['torch', 'torchvision']:
+        try:
+            importlib.metadata.distribution(optional)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+        packages.append(optional)
     save(OUT/'results.json',dict(complete=len(results)==80,expected_results=80,completed_results=len(results),algorithm_version=ALGORITHM_VERSION,results=results,aggregate=aggregates,
                                features=fsummary,calibrations=calibrations,detector_test='not_applicable_no_detector_or_confirmed_aimbot_labels',
-                               versions={p:importlib.metadata.version(p) for p in ['numpy','opencv-python-headless','demoparser2','torch','torchvision','scipy']}))
+                               versions={p:importlib.metadata.version(p) for p in packages}))
     save(OUT/'feature-schema.json',dict(
         inference_input='video frames + known FOV; no DEM or initial yaw/pitch',
         angular_units='degrees; velocities degrees/s, accelerations degrees/s^2, jerk degrees/s^3',
@@ -661,7 +668,7 @@ def report(ss,agg,fs,cal):
 <li>W fast-motion-events.csv zapisano amplitudę oraz przesunięcie czasowe szczytów szybkich ruchów, z tolerancją wyszukiwania ±0,1 s. Wszystkie cechy okien są w window-features.csv. Cechy surowych pochodnych bywają szczególnie podatne na szum; ich przydatność musi wynikać z wyników, nie z samej możliwości ich policzenia.</li>
 <li>Brak modelu, potwierdzonych etykiet aimbota i niezależnej próby trening/test. Nie można z tych pięciu filmów wyznaczyć czułości, precyzji ani poziomu fałszywych alarmów detektora.</li></ul>
 <h2>5. Pliki do budowy modelu i odtworzenia testu</h2><ul><li><a href="results.json">Metryki, kalibracje, wyniki per film, rankingi Spearmana i wersje bibliotek</a></li><li><a href="selection.json">Źródła i granice klatek</a></li><li><a href="window-features.csv">Cechy w oknach 1 s</a></li><li><a href="feature-schema.json">Schemat cech i rozdzielenie wejść od danych referencyjnych DEM</a></li><li><a href="paired-comparisons.json">Porównania wariantów z bootstrapem po pięciu niezależnych meczach</a></li><li><a href="fast-motion-events.csv">Szybkie ruchy: amplituda i timing</a></li><li><a href="fps-sampling-results.json">Wpływ samego FPS</a></li><li><a href="fps-sampling-features.csv">Próbkowanie: wszystkie okna</a></li><li><a href="fps-index-check.json">Sprawdzenie rzeczywistego wyboru klatek FFmpeg</a></li><li><a href="geometry-check.json">Kontrola geometrii obrotu</a> i <a href="translation-check.json">kontrola obrotu z translacją</a></li></ul>
-<p>Odtworzenie w C:\\PNW: <code>.venv\\Scripts\\python scripts/optical_flow_study.py prepare</code>, następnie <code>extract --engine lk</code>, <code>extract --engine raft</code>, <code>evaluate</code>. Dwa procesy ekstrakcji mogą pracować równolegle po zakończeniu prepare. Wyniki są buforowane według identyfikatora źródła i wersji algorytmu.</p>
+<p>Odtworzenie z katalogu optical_flow: <code>.venv\\Scripts\\python scripts/optical_flow_study.py prepare --input-root KATALOG_DANYCH</code>, następnie <code>extract --engine lk</code>, <code>extract --engine raft</code>, <code>evaluate</code>. Dwa procesy ekstrakcji mogą pracować równolegle po zakończeniu prepare. Wyniki są buforowane według identyfikatora źródła i wersji algorytmu.</p>
 <p>Ekstrakcja z dowolnego obsługiwanego filmu 16:9 CS2 bez DEM: <code>.venv\\Scripts\\python scripts/extract_camera_features.py --input clip.mp4 --output features.csv --engine lk --width 1280</code>. Opcja <code>--hfov</code> określa poziome FOV. Skrypt wykorzystuje rzeczywiste PTS klatek i zapisuje brak pomiaru jako NaN z flagą valid=false; konserwatywna flaga suspected_cut nie jest zwalidowanym klasyfikatorem cięć. Nie ma adaptacyjnej obsługi lunety.</p>
 <p>Źródła metod: <a href="https://docs.pytorch.org/vision/stable/auto_examples/others/plot_optical_flow.html">Torchvision RAFT</a>, <a href="https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html">OpenCV camera geometry</a>.</p></html>'''
     for k,v in [('SAMPLING',''.join(srows)),('SMOOTH',''.join(smoothrows)),('ROWS',''.join(rows)),('FEATURES',''.join(frows)),
@@ -679,8 +686,9 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('stage',choices=['prepare','extract','evaluate'])
     ap.add_argument('--engine',choices=['lk','raft'],default='lk')
+    ap.add_argument('--input-root', type=Path, default=Path.cwd(), help='Root of the historical input dataset for prepare.')
     a=ap.parse_args()
-    if a.stage=='prepare':prepare()
+    if a.stage=='prepare':prepare(a.input_root.resolve())
     elif a.stage=='extract':extract(a.engine)
     else:evaluate()
 

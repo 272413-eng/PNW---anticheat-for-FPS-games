@@ -1,6 +1,6 @@
 # Pipeline wideo CS2
 
-Moduł służy do pozyskiwania dem, odtwarzania ich w zgodnej wersji gry, przygotowania MP4 i pomiaru ruchu kamery. Jeśli masz już film, możesz od razu przejść do [ekstrakcji cech](#cechy-ruchu-z-własnego-mp4). Wyniki pilota i zakres wkładu Szymona Woźniaka zebrano w [podsumowaniu](PODSUMOWANIE.md).
+Moduł służy do pozyskiwania dem, odtwarzania ich w zgodnej wersji gry, zapisu MP4 i kontroli gotowych nagrań. Wyniki pilota i zakres wkładu Szymona Woźniaka zebrano w [podsumowaniu](PODSUMOWANIE.md).
 
 ## Instalacja i pierwszy test
 
@@ -20,7 +20,6 @@ Plan małego pilota powinien pokazać 12 plików i 123 219 449 bajtów wejścia.
 | Odczyt DEM, planowanie, manifesty | Python z podstawowego pliku zależności, zgodny format DEM |
 | Nagranie przez CS:DM | Windows, Steam, zgodna instalacja CS2, CS Demo Manager z CLI i skonfigurowanym eksportem FFmpeg |
 | Odtwarzanie historyczne w laboratorium | Oddzielna kopia dokładnego buildu CS2, HLAE 2.153.1, NVIDIA z NVENC/NVDEC oraz lokalny adapter kamery dla patcha 13983 |
-| Cechy z MP4 | OpenCV i SciPy dla Lucas–Kanade. RAFT wymaga dodatkowo PyTorch, torchvision, CUDA oraz wag |
 
 ## Nagranie fragmentu DEM do MP4
 
@@ -109,19 +108,6 @@ Filmy trafiają do `data/processed/videos`, rekordy do `data/processed/manifest.
 ```
 
 **Większe kolekcje i praca zespołu.** Pilot do 10 GB wymaga tabel źródłowych z potwierdzeniami pobrania. Uruchom `python -m pnw discover`, `python -m pnw.remotezip index` i `python -m scripts.profile_xguardian` z aktywnym środowiskiem modułu, a następnie `.\scripts\XGuardian-Pilot.ps1 -Action Plan`. Zestawy zespołowe buduje się na stanowisku z lokalnymi DEM i narzędziami. [Pilot 10 GB](docs/xguardian-pilot.md) · [Budżet 300 GB](docs/xguardian-c-300gb.md) · [Zadania i paczki zespołu](docs/render-team.md)
-
-## Cechy ruchu z własnego MP4
-
-Ekstraktor przyjmuje film z perspektywy pierwszej osoby, proporcje 16:9 i poziome pole widzenia odpowiadające nagraniu. DEM służył do sprawdzenia jakości metody. Do obliczenia cech z nowego filmu wystarczy MP4.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install opencv-python-headless==5.1.0.95 scipy==1.17.1
-.\.venv\Scripts\python.exe scripts/extract_camera_features.py --input C:\nagrania\gracz.mp4 --output data/features/gracz.csv --engine lk --width 640
-```
-
-`--width 640` oznacza analizę w 640×360. FPS wynika ze znaczników czasu filmu. `--hfov` przyjmuje poziome pole widzenia w stopniach, a `--limit-frames 120` pozwala zacząć od krótkiej próby. Każdy wiersz opisuje parę sąsiednich klatek i zawiera m.in. zmiany ruchu w osiach kamery, prędkość, przyspieszenie, jerk oraz flagę poprawnego pomiaru. Bezwzględny kierunek patrzenia w świecie gry pozostaje nieznany. [Jednostki i opis cech](results/feature-schema.json)
-
-Dla RAFT zainstaluj zestaw GPU z pliku [wersji eksperymentu](requirements-optical-flow.lock.txt) i użyj `--engine raft`. Pierwszy przebieg potrzebuje wag torchvision. Skrypty `benchmark_optical_flow.py` i `optical_flow_study.py` odtwarzają **konkretny eksperyment** z pięciu sparowanych DEM, renderów i manifestów. Zbiorcze liczby są dostępne od razu. Pełne przeliczenie wymaga odtworzenia wejść i ścieżek selekcji. [Wyniki badania](PODSUMOWANIE.md)
 
 ## Diagnostyka
 

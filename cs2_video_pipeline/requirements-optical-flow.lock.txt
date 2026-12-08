@@ -1,8 +1,0 @@
-# Install alongside requirements.lock.txt.
-# CUDA wheels: pip install torch==2.11.0+cu128 torchvision==0.26.0+cu128 --index-url https://download.pytorch.org/whl/cu128
-# Remaining packages: pip install opencv-python-headless==5.1.0.95 scipy==1.17.1 matplotlib==3.11.2
-torch==2.11.0+cu128
-torchvision==0.26.0+cu128
-opencv-python-headless==5.1.0.95
-scipy==1.17.1
-matplotlib==3.11.2
