@@ -56,12 +56,12 @@ python check_features.py
 python run_xguardian.py --out runs/local_fps30 --train-fps 30
 ```
 
-## Kontrybucje
+## Podsumowania prac
 
 | Zakres | Kod i dokumentacja |
 |---|---|
 | Reprodukcja XGuardian w PyTorch, weryfikacja z predykcjami autorów, wpływ FPS, eksperymenty z podziałem okien i tempem eliminacji | [xguardian_repro/PODSUMOWANIE.md](xguardian_repro/PODSUMOWANIE.md) |
-| Szymon Woźniak · pozyskiwanie i kontrola DEM, wersjonowanie CS2, renderowanie i kontrola MP4, rozdysponowanie pracy, pomiary zasobów | [Podsumowanie prac nad nagraniami](cs2_video_pipeline/PODSUMOWANIE.md) |
-| Szymon Woźniak · badanie optical flow względem DEM i ekstraktor ruchu kamery z MP4 | [Podsumowanie badania](optical_flow/PODSUMOWANIE.md) |
+| Pozyskiwanie i kontrola DEM, wersjonowanie CS2, renderowanie i kontrola MP4, rozdysponowanie pracy, pomiary zasobów | [Podsumowanie prac nad nagraniami](cs2_video_pipeline/PODSUMOWANIE.md) |
+| Badanie optical flow względem DEM i ekstraktor ruchu kamery z MP4 | [Podsumowanie badania](optical_flow/PODSUMOWANIE.md) |
 
 Kod wideo, konfiguracje, schematy, testy i zbiorcze wyniki wchodzą w skład repozytorium. Surowe dema, instalacje gry, klatki robocze i filmy powstają lokalnie. Pochodzenie danych i ograniczenia etykiet opisuje [katalog źródeł](cs2_video_pipeline/docs/sources.md).

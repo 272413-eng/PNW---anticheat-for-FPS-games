@@ -1,4 +1,4 @@
-# Wkład Szymona Woźniaka · pozyskiwanie DEM i nagrywanie MP4
+# Pozyskiwanie DEM i nagrywanie MP4
 
 Celem prac było przygotowanie wejścia wideo dla detektora zachowań związanych z celowaniem. Moduł odtwarza mecze w zgodnym kliencie CS2, zapisuje perspektywy graczy i sprawdza poprawność nagrań.
 

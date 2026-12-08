@@ -1,6 +1,6 @@
 # Pipeline wideo CS2
 
-Moduł służy do pozyskiwania dem, odtwarzania ich w zgodnej wersji gry, zapisu MP4 i kontroli gotowych nagrań. Wyniki pilota i zakres wkładu Szymona Woźniaka zebrano w [podsumowaniu](PODSUMOWANIE.md).
+Moduł służy do pozyskiwania dem, odtwarzania ich w zgodnej wersji gry, zapisu MP4 i kontroli gotowych nagrań. [Podsumowanie pilota](PODSUMOWANIE.md) opisuje zebrane dane, pomiary i wyniki walidacji.
 
 ## Instalacja i pierwszy test
 

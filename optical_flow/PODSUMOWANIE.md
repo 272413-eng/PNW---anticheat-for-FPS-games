@@ -1,6 +1,6 @@
 # Optical flow a ruch kamery w CS2
 
-Badanie Szymona Woźniaka. Wartości referencyjne yaw i pitch pochodzą z DEM tych samych meczów. Ekstraktor estymuje ruch z kolejnych klatek wideo. [Kod i instrukcja uruchomienia](README.md)
+Wartości referencyjne yaw i pitch pochodzą z DEM tych samych meczów. Ekstraktor estymuje ruch z kolejnych klatek wideo. [Kod i instrukcja uruchomienia](README.md)
 
 W pierwszej próbie porównano pięć klipów z pięciu różnych DEM z odpowiadającymi im yaw i pitch. Średni błąd zmiany między sąsiednimi klatkami wyniósł około **0,43° yaw i 0,23° pitch**. Po sumowaniu małych błędów rozbieżność kąta rosła. W poszczególnych filmach średni błąd odtworzonego yaw wynosił od 0,86° do 113,66°. To skłoniło nas do osobnego sprawdzenia lokalnych cech ruchu. [Kod pierwszego porównania](scripts/benchmark_optical_flow.py)
 
